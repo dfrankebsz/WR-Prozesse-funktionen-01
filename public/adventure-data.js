@@ -9,15 +9,14 @@ export const STATIONS=[
  {id:'budget',icon:'💶',label:'Rabatt oder Lieferfähigkeit?',type:'single',topic:'Wirtschaftliche Ziele',question:'Ein sehr günstiger Lieferant kann erst nach dem Produktionstermin liefern. Was ist die sinnvollste Entscheidung?',options:['Nur wegen des Preises trotzdem dort bestellen.','Kosten und zuverlässige Materialversorgung gemeinsam berücksichtigen.','Bestellungen grundsätzlich bis zum letzten Tag verschieben.'],correct:1,success:'Richtig: Niedrige Kosten und sichere Materialversorgung müssen zusammenpassen.'},
  {id:'umwelt',icon:'🌿',label:'Verantwortung beim Einkauf',type:'multi',topic:'Nichtwirtschaftliche Ziele',question:'Welche Maßnahmen unterstützen die sozialen und ökologischen Ziele des Einkaufs?',options:['Bei Materialien die Umweltauswirkungen berücksichtigen.','Auf Informationen zu Arbeitsbedingungen verzichten.','Faire Lieferbedingungen mit Nachweisen überprüfen.','Ausschließlich nach dem niedrigsten Preis entscheiden.'],correct:[0,2],success:'Richtig: Umweltschonende Materialien und faire Lieferbedingungen gehören zu den nichtwirtschaftlichen Zielen.'}
 ];
-/** Bildkoordinaten beziehen sich auf das tatsächlich verwendete Raumbild (1586 × 992).
- * x/y: sichtbare Sprachblase; face: Kopf der abgebildeten Person; approach: erreichbarer Standpunkt der Spielfigur.
- * hit: interaktives Rechteck der abgebildeten Person, damit Klick auf das Foto/Gemälde genauso funktioniert.
+/** Bildkoordinaten beziehen sich auf das verwendete Raumbild (1586 × 992).
+ * x/y: Symbol- und Namensschild, face: Kopfposition im Bild, approach: Laufziel, hit: Klickbereich.
  */
 export const PEOPLE=[
- {id:'kaya',name:'Frau Kaya',job:'Einkäuferin',icon:'💬',x:1070,y:122,face:{x:1126,y:218},approach:{x:975,y:506},hit:{x:1060,y:165,w:135,h:210}},
- {id:'roth',name:'Herr Roth',job:'Einkaufsdisponent',icon:'💬',x:630,y:180,face:{x:522,y:187},approach:{x:610,y:465},hit:{x:460,y:149,w:117,h:340}},
- {id:'neumann',name:'Frau Neumann',job:'Sachbearbeiterin Einkauf',icon:'💬',x:308,y:532,face:{x:167,y:563},approach:{x:478,y:678},hit:{x:82,y:500,w:210,h:318}},
- {id:'jule',name:'Herr Brandt',job:'Qualitätssicherung (Gast)',icon:'💬',x:1363,y:124,face:{x:1310,y:220},approach:{x:1016,y:525},hit:{x:1244,y:161,w:145,h:211}}
+ {id:'kaya',name:'Frau Kaya',job:'Einkäuferin',icon:'💬',x:300,y:548,face:{x:175,y:624},approach:{x:470,y:735},hit:{x:60,y:505,w:270,h:330}},
+ {id:'roth',name:'Herr Roth',job:'Einkaufsdisponent',icon:'💬',x:630,y:212,face:{x:520,y:258},approach:{x:620,y:585},hit:{x:455,y:160,w:175,h:390}},
+ {id:'neumann',name:'Frau Neumann',job:'Sachbearbeiterin Einkauf',icon:'💬',x:1100,y:250,face:{x:1170,y:325},approach:{x:975,y:585},hit:{x:1045,y:225,w:190,h:255}},
+ {id:'jule',name:'Herr Brandt',job:'Qualitätssicherung (Gast)',icon:'💬',x:1340,y:195,face:{x:1435,y:260},approach:{x:1015,y:565},hit:{x:1360,y:150,w:180,h:250}}
 ];
 export const HOTSPOTS=PEOPLE.map(p=>({...p,kind:'person',label:p.name}));
 export const CATEGORIES=[['haupt','Hauptaufgabe des Einkaufs'],['aufgaben','Drei Kernaufgaben'],['jobs','Drei typische Jobs'],['oekonomisch','Zwei wirtschaftliche Ziele'],['nachhaltig','Soziale / ökologische Ziele']];

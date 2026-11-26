@@ -1,28 +1,28 @@
 /** Jede Person verfügt über begrenztes Expertenwissen; Fragen sind jederzeit freiwillig wiederholbar. */
 export const INTERVIEWS={
- kaya:{name:'Frau Kaya',role:'Einkäuferin',intro:'„Ich bin oft mit unseren Lieferanten im Gespräch. Bei CampusPrint sollen die Hoodies günstig sein – aber nicht auf Kosten der Qualität oder fairer Bedingungen.“',
+ kaya:{name:'Frau Kaya',role:'Einkäuferin',intro:'„Gut, dass Sie da sind. Ich vergleiche gerade zwei Textillieferanten. Beim Einkauf geht es nicht nur darum, irgendwo billig einzukaufen – wir müssen auf Termin, Qualität und faire Bedingungen achten.“',
   answers:{
-   main:{text:'„Unsere Abteilung sorgt dafür, dass benötigte Dinge rechtzeitig und in passender Qualität da sind: leere Hoodies, Druckfarben, Verpackungen – aber auch Leistungen wie eine Maschinenwartung. Ohne Beschaffung kann die Produktion nicht anfangen.“',clues:['script-main']},
-   job:{text:'„Ich bin Einkäuferin. Ich vergleiche Lieferanten, frage nach Preisen, prüfe Qualität und verhandle die Bedingungen. In größeren Betrieben arbeiten daneben die Einkaufsdisposition und die Sachbearbeitung.“',clues:['script-job-kaya']},
-   tasks:{text:'„Ich prüfe Angebote und wähle Lieferanten aus. Dabei reicht ein Preisvergleich nicht: Liefertermin, Stoffqualität und Zuverlässigkeit sind genauso wichtig. Die anderen Arbeitsschritte erklären meine Kollegen genauer.“',clues:['script-taskanbieter']},
-   goals:{text:'„Wir möchten die Einkaufskosten niedrig halten. Gleichzeitig möchten wir bei unseren Lieferanten faire Arbeitsbedingungen und möglichst umweltfreundliche Materialien fördern. Billig ist nicht automatisch gut: Die Qualitätssicherung hat schon vor Ausschuss gewarnt.“',clues:['script-goal-cost','script-goal-fair']}
+   main:{text:'„Unsere Abteilung sorgt dafür, dass CampusPrint alles bekommt, was für die Aufträge gebraucht wird: zum Beispiel Hoodies, Druckfarben, Verpackungen oder auch Dienstleistungen wie Wartung. Ohne Einkauf fehlen der Produktion die Grundlagen.“',clues:['script-main']},
+   job:{text:'„Ich bin Einkäuferin. Ich spreche mit Lieferanten, hole Informationen ein, vergleiche Konditionen und entscheide mit, welcher Anbieter fachlich sinnvoll ist.“',clues:['script-job-kaya']},
+   tasks:{text:'„Zu meinen Kernaufgaben gehört der Lieferantenvergleich. Ich schaue nicht nur auf den Preis, sondern auch auf Stoffqualität, Liefertermine, Reklamationsquote und darauf, ob der Anbieter verlässlich arbeitet.“',clues:['script-taskanbieter']},
+   goals:{text:'„Wirtschaftlich wollen wir gute Einkaufspreise erzielen. Gleichzeitig verfolgen wir auch nichtwirtschaftliche Ziele: faire Lieferbedingungen, möglichst umweltschonende Materialien und nachvollziehbare Standards.“',clues:['script-goal-cost','script-goal-fair']}
   }},
- roth:{name:'Herr Roth',role:'Einkaufsdisponent',intro:'„Heute fehlen uns Hoodies für einen Schulauftrag. Ich rechne gerade aus, wie viele wir tatsächlich nachbestellen müssen.“',
+ roth:{name:'Herr Roth',role:'Einkaufsdisponent',intro:'„Ich rechne gerade einen Bedarf nach. Wenn wir falsch planen, bestellen wir entweder zu viel – oder die Produktion steht plötzlich ohne Ware da.“',
   answers:{
-   job:{text:'„Meine Jobbezeichnung ist Einkaufsdisponent. Ich plane Mengen und Termine, damit das benötigte Material zur richtigen Zeit verfügbar ist.“',clues:['script-job-roth']},
-   tasks:{text:'„Ich ermittle den Material- und Warenbedarf. Bei 180 bestellten Hoodies und 60 Stück im Lager fehlen 120 Stück. Erst wenn die Menge feststeht, kann sinnvoll bestellt werden.“',clues:['script-taskbedarf']},
-   goals:{text:'„Für mich ist entscheidend, dass die Materialversorgung zuverlässig funktioniert. Wenn der Einkauf zu spät liefert, stehen die Druckmaschinen still – selbst wenn der Einkaufspreis sensationell war.“',clues:['script-goal-supply']}
-  },missing:{main:'„Die Hauptaufgabe des gesamten Einkaufs kann Frau Kaya am besten erklären.“'}},
- neumann:{name:'Frau Neumann',role:'Sachbearbeiterin Einkauf',intro:'„Ich halte die Bestellungen und Lieferunterlagen im Blick. Wenn ein Lieferschein fehlt, muss ich nachfragen.“',
+   job:{text:'„Ich arbeite als Einkaufsdisponent. Ich plane Mengen und Termine so, dass Material rechtzeitig bereitsteht.“',clues:['script-job-roth']},
+   tasks:{text:'„Ich ermittle zuerst den Material- und Warenbedarf. Wenn 180 Hoodies gebraucht werden, aber nur 60 auf Lager sind, muss ich 120 Stück zusätzlich einplanen. Erst dann kann der Einkauf sinnvoll bestellen.“',clues:['script-taskbedarf']},
+   goals:{text:'„Ein wichtiges wirtschaftliches Ziel ist die zuverlässige Materialversorgung. Ein günstiger Einkauf hilft wenig, wenn die Ware zu spät kommt und die Druckmaschinen deshalb stillstehen.“',clues:['script-goal-supply']}
+  },missing:{main:'„Die Hauptaufgabe des gesamten Einkaufs erklärt Ihnen Frau Kaya am besten.“'}},
+ neumann:{name:'Frau Neumann',role:'Sachbearbeiterin Einkauf',intro:'„Ich habe die Bestellungen und Liefertermine im Blick. Gerade warte ich noch auf eine Eingangsbestätigung für einen größeren Hoodie-Auftrag.“',
   answers:{
-   job:{text:'„Ich bin Sachbearbeiterin im Einkauf. Ich bearbeite Angebote und Bestellungen und überwache, ob die Lieferungen vollständig und pünktlich eintreffen.“',clues:['script-job-neumann']},
-   tasks:{text:'„Ich hole Angebote ein, erfasse Bestellungen und überwache Lieferungen. Wenn Ware nicht ankommt, nehme ich Kontakt mit dem Lieferanten auf. Den Bedarf hat zuvor Herr Roth berechnet.“',clues:['script-taskbestellung']},
-   goals:{text:'„Ein guter Preis ist nützlich, aber eine verpasste Lieferung kostet uns häufig mehr: Die Produktion wartet und der Vertrieb muss den Kunden vertrösten. Wir versuchen beides im Blick zu behalten.“',clues:['script-goal-cost','script-goal-supply']}
-  },missing:{main:'„Frau Kaya kann die Aufgabe des Einkaufs insgesamt besser zusammenfassen.“'}},
- jule:{name:'Herr Brandt',role:'Qualitätssicherung · zu Besuch',intro:'„Ich komme aus der Qualitätssicherung und prüfe, ob die bestellten Textilien gut bedruckbar sind.“',
+   job:{text:'„Ich bin Sachbearbeiterin im Einkauf. Ich bearbeite Angebote und Bestellungen und kontrolliere, ob Lieferungen vollständig und pünktlich eintreffen.“',clues:['script-job-neumann']},
+   tasks:{text:'„Zu meinen Aufgaben gehört, Angebote einzuholen, Bestellungen anzulegen und Lieferungen nachzuverfolgen. Wenn etwas fehlt oder verspätet ist, kümmere ich mich direkt um die Rückmeldung an den Lieferanten.“',clues:['script-taskbestellung']},
+   goals:{text:'„Wir müssen Kosten und Versorgung zusammen denken. Ein niedriger Preis klingt gut – aber wenn dadurch Termine kippen, entstehen an anderer Stelle schnell größere Probleme.“',clues:['script-goal-cost','script-goal-supply']}
+  },missing:{main:'„Für die Gesamtaufgabe des Einkaufs wenden Sie sich bitte an Frau Kaya.“'}},
+ jule:{name:'Herr Brandt',role:'Qualitätssicherung · zu Besuch',intro:'„Ich komme aus der Qualitätssicherung. Ich prüfe gerade, ob die neuen Hoodies sauber verarbeitet sind und sich gut bedrucken lassen.“',
   answers:{
-   job:{text:'„Ich arbeite in der Qualitätssicherung, nicht im Einkauf. Meine Aufgabe ist die Kontrolle der Produktqualität. Über die drei typischen Einkaufsberufe fragen Sie bitte die Beschäftigten dort.“',clues:['talk-jule']},
-   goals:{text:'„Wenn der Einkauf nur die billigsten Hoodies auswählt, kann bei uns viel Ausschuss entstehen. Dann spart man beim Preis, verliert aber Zeit und Material. Wir brauchen geeignete Stoffe, auch wenn sie etwas mehr kosten.“',clues:['quality']}
-  },missing:{main:'„Die Kollegin aus dem Einkauf kann Ihnen das beantworten – ich arbeite in der Qualitätssicherung.“',tasks:'„Fragen Sie Frau Kaya, Herrn Roth und Frau Neumann: Jede Person übernimmt andere Aufgaben.“'}}
+   job:{text:'„Ich arbeite nicht im Einkauf, sondern in der Qualitätssicherung. Meine eigentliche Aufgabe ist es, Material und Endprodukte auf Mängel zu prüfen.“',clues:['talk-jule']},
+   goals:{text:'„Zwischen Einkauf und Qualität gibt es manchmal einen Zielkonflikt: Sehr günstige Textilien können später mehr Ausschuss verursachen. Dann spart man zunächst Geld, verliert aber Zeit, Material und am Ende auch Kundenzufriedenheit.“',clues:['quality']}
+  },missing:{main:'„Die Hauptaufgabe des Einkaufs können die Kolleginnen und Kollegen hier besser erklären als ich.“',tasks:'„Für die Kernaufgaben des Einkaufs sprechen Sie am besten mit Frau Kaya, Herrn Roth und Frau Neumann.“'}}
 };
 export const QUESTIONS=[['main','Was ist die Hauptaufgabe Ihrer Abteilung?'],['tasks','Was sind die Kernaufgaben?'],['job','Wie heißt Ihre Jobbezeichnung?'],['goals','Welche Ziele verfolgt Ihre Abteilung?']];

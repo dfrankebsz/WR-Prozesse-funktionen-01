@@ -1,8 +1,8 @@
-# Lehrkraft-Testpfad – CampusPrint V5
+# Lehrkraft-Testpfad – CampusPrint V7
 
 1. Startseite aufrufen, „PC / Tablet“ oder „Handy“ wählen und als Expertenabteilung **Einkauf** festlegen.
 2. Einkauf: Frau Kaya (Hauptaufgabe, Lieferantenvergleich, Einkaufskosten), Herr Roth (Bedarf, Disposition, zuverlässige Versorgung), Frau Neumann (Bestellung, Lieferung, Sachbearbeitung) und Herr Brandt (Qualitätskonflikt) befragen. Bereits gestellte Fragen müssen violett markiert sein.
-3. Freiwillige Fundstellen im Einkauf: **Lieferantenübersicht** und **Bestandskarte**. Mehr als zwei Gegenstandsinteraktionen dürfen nicht verfügbar sein.
+3. Freiwillige Fundstellen im Einkauf: **Lieferantenvergleich** und **Bestandsplanung**. Mehr als zwei Gegenstandsinteraktionen dürfen nicht verfügbar sein.
 4. Sechs Mini-Missionen im Einkauf: Mehrfachauswahl 0/1/2, Reihenfolge 0→1→2, Single 1, Match 0/1/2, Single 1, Mehrfachauswahl 0/2.
 5. Einen anderen Raum vor Abschluss öffnen – es erscheint eine Warnung, ein Wechsel ist trotzdem erlaubt.
 6. Die restlichen vier Räume prüfen: Jede Person kann maximal vier Fragen beantworten, es gibt unterschiedliche Zuständigkeiten; zwei Dokumente; sechs Mini-Missionen.

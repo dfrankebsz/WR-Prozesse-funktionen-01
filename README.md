@@ -1,16 +1,16 @@
-# CampusPrint – Unternehmensabteilungen-Adventure (V5)
+# CampusPrint – Unternehmensabteilungen-Adventure (V7)
 
-**GitHub-/Netlify-Projekt mit fünf spielbaren Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
+**GitHub-/Netlify-Projekt mit fünf deutlich unterschiedlich gestalteten Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
 ## Spielinhalt
 
 | Raum | Skriptfolie | Interviews | Untersuchbare Dokumente | Mini-Missionen |
 |---|---:|---:|---:|---:|
-| Einkauf | 6 | 4 Personen | Lieferantenübersicht, Bestandskarte | 6 |
-| Vertrieb | 7 | 4 Personen | Kundenanfrage, Reklamationsnotiz | 6 |
+| Einkauf | 6 | 4 Personen | Lieferantenvergleich, Bestandsplanung | 6 |
+| Vertrieb | 7 | 4 Personen | Auftragsbriefing, Reklamationsnotiz | 6 |
 | Personal | 8 | 4 Personen | Teamübersicht, Weiterbildungsplan | 6 |
 | Buchhaltung | 9 | 4 Personen | Rechnungsmappe, Liquiditätsübersicht | 6 |
-| Produktion und Qualitätsmanagement | 10 | 4 Personen | Maschinenbelegungsplan, Prüfprotokoll | 6 |
+| Produktion und Qualitätsmanagement | 10 | 4 Personen | Produktionsplan, Prüfprotokoll | 6 |
 
 **Ablauf:** Erst Gerätemodus (Handy / PC/Tablet) und zugewiesene Expertenabteilung auswählen. In dieser Abteilung mit Beschäftigten sprechen und die vier möglichen Fragen gezielt stellen: Hauptaufgabe, Kernaufgaben, Beruf, Ziele. Die Antworten sind auf unterschiedliche Personen verteilt. Bereits gestellte Fragen werden **violett mit Häkchen** markiert. Daneben können **genau zwei Dokumente pro Raum** für vertiefende Informationen untersucht werden. Die **sechs eigenständigen Mini-Missionen pro Raum** prüfen das Wissen unabhängig von den Interviews. Die freiwillige Skripthilfe blendet auf Knopfdruck die exakten Fachformulierungen ein.
 
@@ -19,6 +19,32 @@ Vorzeitiger Raumwechsel ist trotz noch unvollständiger Expertenarbeit möglich 
 Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **CampusPrint**. Konflikte zwischen Einkauf/Produktion, Vertrieb/Produktion, Personal/Produktion, Einkauf/Buchhaltung sowie Buchhaltung/Vertrieb werden im Kontext angebahnt.
 
 **Fachliche Prüfung:** In der bereitgestellten Lösungs-PowerPoint sind auf den Folien 6 und 7 die Texte zu den **Hauptaufgaben von Einkauf und Vertrieb vertauscht**. Im Lernspiel wurden diese fachlich korrekt zugeordnet. Die Klassenunterlagen sollten vor Unterrichtseinsatz entsprechend korrigiert werden. Produktion und Qualitätsmanagement sind hier aus didaktischen Gründen zu einer Expertengruppe zusammengefasst; organisatorisch kann das Qualitätsmanagement abteilungsübergreifend sein.
+
+
+## Neu in Version 7 – fünf unterschiedliche Raumkonzepte
+
+Die Rückmeldung zu Version 7 war berechtigt: Dort basierten vier von fünf Räumen auf einem nahezu identischen Bürogrundriss. **Version 7 stellt die bauliche und funktionale Unterscheidbarkeit wieder her.**
+
+| Raum | Eindeutige Raumgestaltung |
+|---|---|
+| Einkauf | Textilbeschaffung mit Stoffen, Bestandsplanung und Lieferantenvergleich |
+| Vertrieb | Heller Kunden- und Verkaufsbereich mit Warenpräsentation und Beratung |
+| Personal | Personalbüro mit Teamübersicht und Besprechungsplatz |
+| Buchhaltung | Klassischer Finanzarbeitsbereich mit mehreren Büroplätzen und Kennzahlenübersicht |
+| Produktion und Qualität | Fertigungshalle mit Druckmaschinen, Materialwagen und Arbeitszonen |
+
+Die vier neu zugeordneten Fachräume greifen dafür auf die **eigenständigeren Raumkompositionen aus der früheren V5** zurück, deren Kontrast und Kantendarstellung leicht nachbearbeitet wurden. Diese Illustrationen sind teilweise **weicher und weniger hochauflösend** als die verwendeten V6-Raumbilder. Das ist ein bewusster Zwischenstand zugunsten der räumlichen Unterscheidbarkeit – keine gleichwertige hochauflösende Neugenerierung.
+
+Die auffälligen, bildfremden Ganzkörper-NPC-Overlays bleiben entfernt. Stattdessen sind Beschäftigte an den Stellen, an denen das Hintergrundbild keine eindeutige Person zeigt, durch **eindeutige, runde Mitarbeiterporträts** repräsentiert. Diese sind als bewusst gestaltete Interviewmarkierungen erkennbar und werden im Spiel mit dem jeweiligen Gespräch verknüpft.
+
+Die **Klickpunkte und Wegeziele sind pro Raum separat definiert**, nicht mehr für alle vier Fachräume kopiert. Die jeweils zwei Dokumente pro Raum sind an die erkennbaren Arbeitsbereiche gesetzt und der erläuternde Text auf den konkreten Standort angepasst. Der Unterrichtsinhalt, die 30 Mini-Missionen und die kontobasierte Speicherung bleiben unverändert.
+
+### Prüfung und Einschränkungen
+
+- `npm run build`: lokal erfolgreich.
+- `node --check`: JavaScript-Moduldateien auf Syntax geprüft.
+- Zusätzliche statische Prüfungen der fünf Räume, 20 Mitarbeiter, 10 Dokumente, 30 Missionen, Interviewfragen und Bilddateien bestanden.
+- Die aktualisierten Räume wurden in einer visuellen Kontaktübersicht kontrolliert, **nicht** in einem vollständig laufenden Browser erneut durchgespielt. Ein automatisierter Browseraufruf wurde durch die Sicherheitsregeln der aktuellen Ausführungsumgebung blockiert. Die Funktionen aus V6 wurden übernommen und nicht neu auf produktivem Netlify getestet.
 
 ## In GitHub hochladen und mit Netlify bereitstellen
 
@@ -50,7 +76,7 @@ Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **C
 
 - `npm run build` – kopiert `public/` in `dist/`.
 - `npm test` – prüft fünf Räume, 20 Personen, zehn Dokumente, 30 Missionen sowie die akzeptierten Spielstände und Netlify-Konfiguration.
-- Spielablauf in Chromium auf Desktop- und Handy-Bildschirmgröße durchgetestet, inklusive Raumwechsel, Fragenmarkierung und untersuchbaren Dokumenten.
+- Die V7-Raumdarstellung wurde anhand der neuen Bilddateien und Koordinaten visuell geprüft; eine neue vollständige Chromium-Durchspielprüfung war in der aktuellen Ausführungsumgebung nicht möglich.
 - Registrierung, Anmeldung, Netlify-Blobs-Fortschritt und Lehreraktionen in simuliertem Backend geprüft. **Ein produktiver Netlify-Test sowie ein Test auf realen Apple-/Android-Geräten stehen noch aus.**
 
 ## Projektstruktur

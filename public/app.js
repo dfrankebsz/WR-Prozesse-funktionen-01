@@ -1,4 +1,4 @@
-import { ROOMS,ROOM_ORDER,ALL_MISSION_IDS,ALL_CHECK_IDS,ALL_CLUES,QUESTIONS } from './rooms-data.js';
+import { ROOMS,ROOM_ORDER,ALL_MISSION_IDS,ALL_CHECK_IDS,ALL_CLUES,ALL_PEOPLE,QUESTIONS } from './rooms-data.js';
 import { OUTFITS,CLUE_NAMES as LEGACY_CLUES } from './adventure-data.js';
 const CLUE_NAMES={...LEGACY_CLUES,...ALL_CLUES};
 let roomId=ROOM_ORDER.includes(localStorage.getItem('cp-room'))?localStorage.getItem('cp-room'):'einkauf';
@@ -30,6 +30,15 @@ let movementHeld=new Set(),walkTarget=null,queuedStation=null,view={scale:1,offs
 const canvas=$('world'),ctx=canvas.getContext('2d'),room=new Image();room.src=active.image;
 room.onload=()=>draw();
 
+
+// Die Porträts werden als gestaltete Interviewmarkierungen an echte Arbeitsbereiche
+// gesetzt; keine künstlich über den Hintergrund gemalten Ganzkörperfiguren.
+const portraitImages = new Map();
+for(const p of ALL_PEOPLE){
+ if(!p.portrait) continue;
+ const im=new Image();im.src=p.portrait;im.onload=()=>draw();
+ portraitImages.set(p.id,im);
+}
 function beep(success=true){if(!soundOn)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(success?620:220,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(success?920:180,audio.currentTime+.12);gain.gain.setValueAtTime(.075,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.17);osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.18)}catch{}}
 function showDialog(html,{locked=false}={}){dialogOpen=true;dialogLock=locked;$('dialogBody').innerHTML=html;$('overlay').classList.remove('hidden');$('overlay').setAttribute('aria-hidden','false');$('closeDialog').style.display=locked?'none':'block';movementHeld.clear();setTimeout(()=>$('dialogBody').querySelector('button,input,select')?.focus(),70)}
 function closeDialog(){if(dialogLock)return;dialogOpen=false;$('overlay').classList.add('hidden');$('overlay').setAttribute('aria-hidden','true')}
@@ -165,13 +174,19 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)retur
  for(const p of HOTSPOTS){
   const near=dist(progress.position,p.approach)<200, isObj=p.kind==='object';
   if(p.sprite&&!isObj)drawNPC(p.face.x,p.face.y,p.shade);
-  const r=isObj?23:27,pulse=1+Math.sin(frame/23+p.x)*.055;
+  const r=isObj?23:(p.portrait?40:27),pulse=1+Math.sin(frame/23+p.x)*.035;
   ctx.save();ctx.strokeStyle=isObj?'#ccfcff':'#fff0fc';ctx.lineWidth=3.5;ctx.shadowColor='#432664';ctx.shadowBlur=5;
-  ctx.beginPath();ctx.moveTo(p.x,p.y+r*.62);ctx.lineTo(isObj?p.x:p.face.x,isObj?p.y+31:p.face.y-16);ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.moveTo(p.x,p.y+r*.62);ctx.lineTo(isObj?p.x:(p.portrait?p.x:p.face.x),isObj?p.y+31:(p.portrait?p.y:p.face.y-16));ctx.stroke();ctx.shadowBlur=0;
   ctx.translate(p.x,p.y);ctx.shadowColor=isObj?'#56ddeb':'#a446db';ctx.shadowBlur=16;
   ctx.fillStyle=isObj?'#154e70f3':near?'#7b33b6f5':'#4a257bfa';ctx.strokeStyle=isObj?'#d8fbff':'#ffe2ff';ctx.lineWidth=3;
   ctx.beginPath();ctx.arc(0,0,r*pulse,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-  ctx.font='25px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(isObj?'🔎':'💬',0,1);
+  const portrait=portraitImages.get(p.id);
+  if(!isObj && portrait && portrait.complete && portrait.naturalWidth){
+   ctx.save();ctx.beginPath();ctx.arc(0,0,r-4,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,-r+3,-r+3,(r-3)*2,(r-3)*2);ctx.restore();
+   ctx.fillStyle='#ffe2ff';ctx.strokeStyle='#4a257b';ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(r*.73,-r*.69,12,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.font='15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#4a257b';ctx.fillText('✦',r*.73,-r*.69+1);
+  }else{ctx.font='25px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(isObj?'🔎':'💬',0,1)}
   ctx.font='800 16px system-ui';const label=isObj?p.name:p.name;const lw=Math.min(275,ctx.measureText(label).width+29);
   ctx.fillStyle=isObj?'#134c69ec':'#45285cec';ctx.beginPath();ctx.roundRect(-lw/2,r+9,lw,29,9);ctx.fill();ctx.fillStyle='#fff9ff';ctx.fillText(label,0,r+25);
   ctx.restore();
