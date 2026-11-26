@@ -11,7 +11,7 @@ export default async function handler(req){
   const epoch=await progressEpoch(session.user);
   if(incoming.epoch!==epoch)return json({ok:true,reset:true,progress:{...emptyProgress(),epoch}});
   const old=await getActiveProgress(session.user);
-  const merged=cleanProgress({...incoming,epoch,completed:[...old.completed,...incoming.completed],checked:[...old.checked,...incoming.checked]});
+  const merged=cleanProgress({...incoming,epoch,completed:[...old.completed,...incoming.completed],checked:[...old.checked,...incoming.checked],clues:[...(old.clues||[]),...(incoming.clues||[])],choices:{...(old.choices||{}),...(incoming.choices||{})}});
   await pstore.setJSON(session.user.id,{...merged,updatedAt:new Date().toISOString()});
   return json({ok:true,progress:merged});
  }catch(err){return safeMessage(err)}

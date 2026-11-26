@@ -8,7 +8,7 @@ export default async function handler(req){
    for await(const page of users.list({paginate:true}))for(const entry of page.blobs){
     const u=await users.get(entry.key,{type:'json'});if(!u)continue;
     const p=await getActiveProgress(u);
-    results.push({key:entry.key,id:u.id,nick:u.nick,klasse:u.klasse,createdAt:u.createdAt,completed:p.completed||[],xp:p.xp||0,updatedAt:p.updatedAt||null});
+    results.push({key:entry.key,id:u.id,nick:u.nick,klasse:u.klasse,createdAt:u.createdAt,completed:p.completed||[],clueCount:(p.clues||[]).length,xp:p.xp||0,updatedAt:p.updatedAt||null});
    }
    results.sort((a,b)=>a.klasse.localeCompare(b.klasse,'de')||a.nick.localeCompare(b.nick,'de'));
    return json({ok:true,users:results});

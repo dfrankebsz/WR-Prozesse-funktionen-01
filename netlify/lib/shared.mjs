@@ -19,7 +19,7 @@ export async function rateLimited(req,scope,limit=8){const old=await rateStore()
 export async function noteFailedLogin(req,scope){const key=rateKey(req,scope),s=rateStore();const old=await s.get(key,{type:'json'});const active=old?.until>Date.now()?old:{count:0,until:Date.now()+15*60*1000};await s.setJSON(key,{count:active.count+1,until:active.until});}
 export async function clearFailedLogin(req,scope){await rateStore().delete(rateKey(req,scope));}
 export async function progressEpoch(user){const global=await settingsStore().get('reset-epoch',{type:'json'});return `${global?.epoch||'initial'}:${Number(user.progressVersion||0)}`;}
-export async function getActiveProgress(user){const epoch=await progressEpoch(user);const saved=await progressStore().get(user.id,{type:'json'});return saved?.epoch===epoch?cleanProgress(saved):{...emptyProgress(),epoch};}
+export async function getActiveProgress(user){const epoch=await progressEpoch(user);const saved=await progressStore().get(user.id,{type:'json'});return saved?.epoch===epoch?{...cleanProgress(saved),updatedAt:saved.updatedAt||null}:{...emptyProgress(),epoch};}
 export const json=(obj,status=200,extra={})=>new Response(JSON.stringify(obj),{
   status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}
 });
@@ -55,12 +55,15 @@ export function equalSecret(a,b){
  const bb=createHash('sha256').update(String(b)).digest();
  return timingSafeEqual(aa,bb);
 }
+export const CLUES=['shelf','key','board','note','buyer','fair','permission','drawerok','drawer','accesscard','pc','jobs','letterok','letter','budget','eco','quality','private','tasks','supplier','cash','climate'];
 export function cleanProgress(raw={}){
  const completed=Array.isArray(raw.completed)?[...new Set(raw.completed.filter(x=>MISSIONS.includes(x)))]:[];
  const checked=Array.isArray(raw.checked)?[...new Set(raw.checked.filter(x=>['haupt','aufgaben','jobs','oekonomisch','nachhaltig'].includes(x)))]:[];
+ const clues=Array.isArray(raw.clues)?[...new Set(raw.clues.filter(x=>CLUES.includes(x)))]:[];
+ const choices=Object.fromEntries(Object.entries(raw.choices&&typeof raw.choices==='object'&&!Array.isArray(raw.choices)?raw.choices:{}).filter(([k,v])=>/^[a-z-]{1,28}$/.test(k)&&typeof v==='string'&&/^[a-z-]{1,28}$/.test(v)).slice(0,30));
  const outfit=['classic','mint','sunset','violet'].includes(raw.outfit)?raw.outfit:'classic';
  const x=Number(raw.position?.x),y=Number(raw.position?.y);
- return {completed,checked,outfit,epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):775,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):765},xp:completed.length*75,coins:completed.length*12};
+ return {completed,checked,clues,choices,outfit,epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):775,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):765},xp:completed.length*75+clues.length*9,coins:completed.length*12+clues.length*2};
 }
 export const emptyProgress=()=>cleanProgress({});
 export const getCookie=(req,name)=>{const value=(req.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='));return value?decodeURIComponent(value.slice(name.length+1)):null};
