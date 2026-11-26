@@ -1,4 +1,4 @@
-# Lehrkraft-Testpfad – CampusPrint V7
+# Lehrkraft-Testpfad – CampusPrint V8
 
 1. Startseite aufrufen, „PC / Tablet“ oder „Handy“ wählen und als Expertenabteilung **Einkauf** festlegen.
 2. Einkauf: Frau Kaya (Hauptaufgabe, Lieferantenvergleich, Einkaufskosten), Herr Roth (Bedarf, Disposition, zuverlässige Versorgung), Frau Neumann (Bestellung, Lieferung, Sachbearbeitung) und Herr Brandt (Qualitätskonflikt) befragen. Bereits gestellte Fragen müssen violett markiert sein.
@@ -20,3 +20,5 @@ Bei der **Zuordnungsaufgabe** stehen die Stellen-IDs 0/1/2 hier für die erste/z
 
 8. Kontotest auf der echten Netlify-URL: Gastfortschritt sammeln, als Schülerkonto anmelden, neu laden, auf zweitem Gerät anmelden, Lehrerdashboard pro Raum prüfen, Testpasswort zurücksetzen, Testfortschritt löschen.
 9. Hinweis zum Skript für Folien 6–10 prüfen. Die PowerPoint-Lösungsfolien 6 und 7 enthalten vertauschte Texte der Hauptaufgaben; diese Abweichung vor Einsatz fachlich korrigieren.
+
+10. Sichtprüfung V8: In allen fünf Räumen prüfen, dass die jeweilige neue Raumszene sichtbar ist und die **zwei türkisen Dokumentmarkierungen** auf den gezeigten Unterlagen liegen. Ein Klick auf eine Person muss ohne Schlüsselsuche sofort ein Interview öffnen.

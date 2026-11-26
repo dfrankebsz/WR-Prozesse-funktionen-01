@@ -64,7 +64,7 @@ export function cleanProgress(raw={}){
  const choices=Object.fromEntries(Object.entries(raw.choices&&typeof raw.choices==='object'&&!Array.isArray(raw.choices)?raw.choices:{}).filter(([k,v])=>/^[a-z-]{1,28}$/.test(k)&&typeof v==='string'&&/^[a-z-]{1,28}$/.test(v)).slice(0,135));
  const outfit=['classic','mint','sunset','violet'].includes(raw.outfit)?raw.outfit:'classic';
  const x=Number(raw.position?.x),y=Number(raw.position?.y);
- return {completed,checked,clues,choices,outfit,room:ROOM_ORDER.includes(raw.room)?raw.room:'einkauf',homeRoom:ROOM_ORDER.includes(raw.homeRoom)?raw.homeRoom:'einkauf',epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):775,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):765},xp:completed.length*75+clues.length*9,coins:completed.length*12+clues.length*2};
+ return {completed,checked,clues,choices,outfit,room:ROOM_ORDER.includes(raw.room)?raw.room:'einkauf',homeRoom:ROOM_ORDER.includes(raw.homeRoom)?raw.homeRoom:'einkauf',epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(450,Math.min(1200,x)):775,y:Number.isFinite(y)?Math.max(410,Math.min(845,y)):765},xp:completed.length*75+clues.length*9,coins:completed.length*12+clues.length*2};
 }
 export const emptyProgress=()=>cleanProgress({});
 export const getCookie=(req,name)=>{const value=(req.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='));return value?decodeURIComponent(value.slice(name.length+1)):null};

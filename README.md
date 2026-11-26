@@ -1,4 +1,4 @@
-# CampusPrint – Unternehmensabteilungen-Adventure (V7)
+# CampusPrint – Unternehmensabteilungen-Adventure (V8 – aktuelle Raumbilder)
 
 **GitHub-/Netlify-Projekt mit fünf deutlich unterschiedlich gestalteten Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
@@ -21,30 +21,29 @@ Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **C
 **Fachliche Prüfung:** In der bereitgestellten Lösungs-PowerPoint sind auf den Folien 6 und 7 die Texte zu den **Hauptaufgaben von Einkauf und Vertrieb vertauscht**. Im Lernspiel wurden diese fachlich korrekt zugeordnet. Die Klassenunterlagen sollten vor Unterrichtseinsatz entsprechend korrigiert werden. Produktion und Qualitätsmanagement sind hier aus didaktischen Gründen zu einer Expertengruppe zusammengefasst; organisatorisch kann das Qualitätsmanagement abteilungsübergreifend sein.
 
 
-## Neu in Version 7 – fünf unterschiedliche Raumkonzepte
+## Neu in Version 8 – fünf neue, unterschiedliche Raumbilder
 
-Die Rückmeldung zu Version 7 war berechtigt: Dort basierten vier von fünf Räumen auf einem nahezu identischen Bürogrundriss. **Version 7 stellt die bauliche und funktionale Unterscheidbarkeit wieder her.**
+**Alle fünf Raumbilder sind die zuletzt erstellten neuen Fotoraum-Illustrationen.** Die ältere, weichgezeichnete Bildserie aus V5/V7 und die einander sehr ähnlichen Bürobilder aus V6 sind **nicht** mehr enthalten. Die Grafiken wurden in gleichwertiger Qualität als WebP eingebettet und werden ohne Verzerrung im natürlichen Seitenverhältnis (1672 × 941) angezeigt.
 
-| Raum | Eindeutige Raumgestaltung |
-|---|---|
-| Einkauf | Textilbeschaffung mit Stoffen, Bestandsplanung und Lieferantenvergleich |
-| Vertrieb | Heller Kunden- und Verkaufsbereich mit Warenpräsentation und Beratung |
-| Personal | Personalbüro mit Teamübersicht und Besprechungsplatz |
-| Buchhaltung | Klassischer Finanzarbeitsbereich mit mehreren Büroplätzen und Kennzahlenübersicht |
-| Produktion und Qualität | Fertigungshalle mit Druckmaschinen, Materialwagen und Arbeitszonen |
+| Raum | Bildszene | Zwei untersuchbare Stellen |
+|---|---|---|
+| Einkauf | Textilbeschaffung mit Beständen, Lieferantenvergleich und Arbeitsplätzen | Lieferantenvergleich und Bestandsplanung |
+| Vertrieb | Kundenberatung, Muster-Hoodies und Showroom | Auftragsübersicht und Muster-/Angebotsmappe |
+| Personal | Bewerbungs-/Beratungsgespräch und HR-Arbeitsplätze | Onboarding-Plan und Personalentwicklungsmappe |
+| Buchhaltung | Offene-Posten-Bearbeitung, Rechnungen und Finanzarbeitsplätze | Rechnungsablauf und Offene-Posten-Übersicht |
+| Produktion und Qualität | Maschinenhalle mit Druckanlagen, Fertigungsplanung und Qualitätskontrolle | Produktionsplanung und Prüfprotokoll |
 
-Die vier neu zugeordneten Fachräume greifen dafür auf die **eigenständigeren Raumkompositionen aus der früheren V5** zurück, deren Kontrast und Kantendarstellung leicht nachbearbeitet wurden. Diese Illustrationen sind teilweise **weicher und weniger hochauflösend** als die verwendeten V6-Raumbilder. Das ist ein bewusster Zwischenstand zugunsten der räumlichen Unterscheidbarkeit – keine gleichwertige hochauflösende Neugenerierung.
+Die **20 Personen-Klickpunkte und zehn Dokument-Klickpunkte** sind an den jeweiligen neuen Bildern ausgerichtet. In der neuen Darstellung werden keine fremden Ganzkörperfiguren oder nicht zum Raum passenden Porträtköpfe über die Mitarbeiter gemalt. Personen und Dokumente sind weiterhin als kleine, gut erkennbare Symbole markiert. Bild-Hotspots öffnen das zugehörige Interview oder Dokument **direkt**; das verhindert, dass die Steuerung in den perspektivischen Bildern an Möbeln hängen bleibt. Die Figur kann sich weiterhin über WASD, Pfeiltasten bzw. Touch-Steuerkreuz bewegen.
 
-Die auffälligen, bildfremden Ganzkörper-NPC-Overlays bleiben entfernt. Stattdessen sind Beschäftigte an den Stellen, an denen das Hintergrundbild keine eindeutige Person zeigt, durch **eindeutige, runde Mitarbeiterporträts** repräsentiert. Diese sind als bewusst gestaltete Interviewmarkierungen erkennbar und werden im Spiel mit dem jeweiligen Gespräch verknüpft.
-
-Die **Klickpunkte und Wegeziele sind pro Raum separat definiert**, nicht mehr für alle vier Fachräume kopiert. Die jeweils zwei Dokumente pro Raum sind an die erkennbaren Arbeitsbereiche gesetzt und der erläuternde Text auf den konkreten Standort angepasst. Der Unterrichtsinhalt, die 30 Mini-Missionen und die kontobasierte Speicherung bleiben unverändert.
+**Unverändert:** fünf auswählbare Expertenabteilungen, vier Interviews und sechs Mini-Missionen je Raum, optional zwei Dokumente, die violette Markierung schon gestellter Fragen, Skripthilfen, Gastmodus, Schülerkonten, Netlify Functions/Blobs und Lehrerbereich.
 
 ### Prüfung und Einschränkungen
 
-- `npm run build`: lokal erfolgreich.
-- `node --check`: JavaScript-Moduldateien auf Syntax geprüft.
-- Zusätzliche statische Prüfungen der fünf Räume, 20 Mitarbeiter, 10 Dokumente, 30 Missionen, Interviewfragen und Bilddateien bestanden.
-- Die aktualisierten Räume wurden in einer visuellen Kontaktübersicht kontrolliert, **nicht** in einem vollständig laufenden Browser erneut durchgespielt. Ein automatisierter Browseraufruf wurde durch die Sicherheitsregeln der aktuellen Ausführungsumgebung blockiert. Die Funktionen aus V6 wurden übernommen und nicht neu auf produktivem Netlify getestet.
+- `npm run build` und `node --check` der relevanten JavaScript-Dateien wurden erfolgreich ausgeführt.
+- Statische Prüfungen für fünf Räume, 20 Gesprächspartner, zehn Objekte, 30 Mini-Missionen, neue Grafikdateien und deren Koordinaten bestanden.
+- Die neuen Bilder und positionierten Klickpunkte wurden als Kontaktübersicht visuell kontrolliert.
+- **Nicht produktiv getestet:** Ein vollständiger Browsertest war durch die Browser-Sicherheitsregeln der Ausführungsumgebung blockiert, ebenso fehlt weiterhin ein Deploymenttest auf Netlify sowie ein Test auf realen Apple-/Android-Geräten.
+- Die Raumgrafiken sind KI-generiert und können kleinere Ungenauigkeiten in aufgedrucktem Text enthalten. Lehrkräfte sollten die abgebildeten Dokumente sowie die Fachinhalte vor Einsatz prüfen.
 
 ## In GitHub hochladen und mit Netlify bereitstellen
 
@@ -68,7 +67,7 @@ Die **Klickpunkte und Wegeziele sind pro Raum separat definiert**, nicht mehr f�
 
 ## Steuerung
 
-- PC/Mac: Pfeiltasten oder WASD, **E** für nahe Stationen, Klick auf Person/Dokument zum Hinlaufen; alle Gespräche und Missionen auch direkt über die Seitenleiste erreichbar.
+- PC/Mac: Pfeiltasten oder WASD, **E** für nahe Stationen, Klick auf Person/Dokument öffnet die betreffende Interaktion direkt; alle Gespräche und Missionen auch direkt über die Seitenleiste erreichbar.
 - Android/iOS: Geräteauswahl „Handy“, sichtbares Touch-Steuerkreuz, Aktionstaste und klickbare Hotspots. Die Seitenleiste liegt unter dem Raum, Raumwechsel horizontal scrollbar.
 - Über „? Hilfe“ kann die Darstellung jederzeit geändert werden.
 
@@ -76,7 +75,7 @@ Die **Klickpunkte und Wegeziele sind pro Raum separat definiert**, nicht mehr f�
 
 - `npm run build` – kopiert `public/` in `dist/`.
 - `npm test` – prüft fünf Räume, 20 Personen, zehn Dokumente, 30 Missionen sowie die akzeptierten Spielstände und Netlify-Konfiguration.
-- Die V7-Raumdarstellung wurde anhand der neuen Bilddateien und Koordinaten visuell geprüft; eine neue vollständige Chromium-Durchspielprüfung war in der aktuellen Ausführungsumgebung nicht möglich.
+- Die V8-Raumdarstellung wurde anhand der neuen Bilddateien und Koordinaten visuell geprüft; ein vollständiger Chromium-Durchspieltest war wegen einer Browser-Sperre der aktuellen Umgebung nicht möglich.
 - Registrierung, Anmeldung, Netlify-Blobs-Fortschritt und Lehreraktionen in simuliertem Backend geprüft. **Ein produktiver Netlify-Test sowie ein Test auf realen Apple-/Android-Geräten stehen noch aus.**
 
 ## Projektstruktur

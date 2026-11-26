@@ -5,7 +5,7 @@ let roomId=ROOM_ORDER.includes(localStorage.getItem('cp-room'))?localStorage.get
 let active=ROOMS[roomId], STATIONS=active.missions,PEOPLE=active.people,HOTSPOTS=[...active.people,...active.objects],CATEGORIES=active.categories,SCRIPT_HINTS=active.hints,INTERVIEWS=active.interviews,JOB_ROLES=active.jobRoles,JOB_TASKS=active.jobTasks;
 const $ = id => document.getElementById(id);
 const esc = val => String(val??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const WIDTH=1586, HEIGHT=992;
+const WIDTH=1672, HEIGHT=941;
 const knownClues=Object.keys(CLUE_NAMES);
 const askKey=(personId,question)=>`ask-${personId}-${question}`;
 const askedCount=personId=>QUESTIONS.filter(([q])=>progress.choices[askKey(personId,q)]==='done').length;
@@ -20,7 +20,7 @@ function cleanProgress(raw){
  d.outfit=Object.keys(OUTFITS).includes(raw.outfit)?raw.outfit:'classic';
  d.epoch=typeof raw.epoch==='string'?raw.epoch:'';d.room=ROOM_ORDER.includes(raw.room)?raw.room:roomId;d.homeRoom=ROOM_ORDER.includes(raw.homeRoom)?raw.homeRoom:(localStorage.getItem('cp-home')||'einkauf');
  const x=Number(raw.position?.x),y=Number(raw.position?.y);
- d.position={x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):767,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):766};
+ d.position={x:Number.isFinite(x)?Math.max(450,Math.min(1200,x)):767,y:Number.isFinite(y)?Math.max(410,Math.min(845,y)):766};
  d.xp=d.completed.length*75+d.clues.length*9;d.coins=d.completed.length*12+d.clues.length*2;
  return d;
 }
@@ -70,11 +70,11 @@ function renderUI(){
  $('roomNav').querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>switchRoom(b.dataset.room));
  $('roomNotice').textContent=roomId===progress.homeRoom?'Ihre Expertenabteilung: Erkunden Sie die Interviews und vervollständigen Sie die Skriptfolie '+active.slide+'.':'Frei erkundbarer Raum. Ihre Expertenabteilung ist '+ROOMS[progress.homeRoom].name+'.';
  $('interviewList').innerHTML=PEOPLE.map(p=>{const count=askedCount(p.id);const stateClass=count===QUESTIONS.length?'done':(count>0?'partial':'');return `<button class="quest-btn interview-link ${stateClass}" data-person="${p.id}"><span class="q-icon">💬</span><span class="q-label">${esc(p.name)}<small>${p.guest?'Besuch aus anderer Abteilung':esc(p.job)} · ${count} / 4 Fragen</small></span><span class="q-state">${count===QUESTIONS.length?'✓':count>0?count:'›'}</span></button>`}).join('');
- $('interviewList').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>startStation(b.dataset.person,true));
+ $('interviewList').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>startStation(b.dataset.person,false));
  $('questList').innerHTML=STATIONS.map((m,i)=>`<button class="quest-btn ${progress.completed.includes(m.id)?'done':''}" data-mission="${m.id}"><span class="q-icon">${m.icon}</span><span class="q-label"><small>MINI-MISSION ${i+1}</small>${esc(m.label)}</span><span class="q-state">${progress.completed.includes(m.id)?'✓':'›'}</span></button>`).join('');
  $('questList').querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>openMission(b.dataset.mission));
  $('objectList').innerHTML=active.objects.map(o=>`<button class="quest-btn ${progress.clues.includes('object-'+o.id)?'done':''}" data-object="${o.id}"><span class="q-icon">🔎</span><span class="q-label">${esc(o.name)}<small>Freiwilliger Zusatzfund</small></span><span class="q-state">${progress.clues.includes('object-'+o.id)?'✓':'›'}</span></button>`).join('');
- $('objectList').querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>startStation(b.dataset.object,true));
+ $('objectList').querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>startStation(b.dataset.object,false));
  $('notebook').innerHTML=CATEGORIES.map(([id,label])=>`<label class="notebook-item"><input type="checkbox" data-check="${id}" ${progress.checked.includes(checkId(id))?'checked':''}/>${esc(label)}</label>`).join('');
  $('notebook').querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{const id=checkId(b.dataset.check);progress.checked=b.checked?[...progress.checked,id]:progress.checked.filter(c=>c!==id);save()});
  $('outfits').innerHTML=Object.entries(OUTFITS).map(([id,o])=>`<button class="outfit ${progress.outfit===id?'selected':''}" data-outfit="${id}" title="${esc(o.name)} · ${o.cost} Coins"><span class="avatar-icon" style="--outfit:${o.color}"></span><small>${o.cost===0?'frei':o.cost+' ◈'}</small></button>`).join('');
@@ -156,8 +156,8 @@ function checkMission(m){
 
 // Isometrisch illustrierte Spielwelt mit begehbarer Mitte. Die Symbole sind klickbar.
 // Freie Bodenfläche des neuen Bildes: Abstand zu Schreibtisch und Musterinsel.
-const solids=[{x:0,y:0,w:455,h:405},{x:500,y:0,w:410,h:385},{x:1085,y:0,w:501,h:449},{x:0,y:546,w:450,h:335},{x:1054,y:552,w:532,h:333},{x:0,y:900,w:1586,h:92}];
-function isWalkable(x,y){if(x<463||x>1030||y<415||y>858)return false;return !solids.some(r=>x>r.x-10&&x<r.x+r.w+10&&y>r.y-9&&y<r.y+r.h+9)}
+const solids=[]; // Fotoraum: die Spielfigur bewegt sich in der zentralen Erkundungszone
+function isWalkable(x,y){if(x<450||x>1200||y<410||y>850)return false;return !solids.some(r=>x>r.x-10&&x<r.x+r.w+10&&y>r.y-9&&y<r.y+r.h+9)}
 function tryMove(dx,dy){const nx=progress.position.x+dx,ny=progress.position.y+dy;if(isWalkable(nx,ny)){progress.position.x=nx;progress.position.y=ny}else{if(isWalkable(nx,progress.position.y))progress.position.x=nx;if(isWalkable(progress.position.x,ny))progress.position.y=ny}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
@@ -174,7 +174,7 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)retur
  for(const p of HOTSPOTS){
   const near=dist(progress.position,p.approach)<200, isObj=p.kind==='object';
   if(p.sprite&&!isObj)drawNPC(p.face.x,p.face.y,p.shade);
-  const r=isObj?23:(p.portrait?40:27),pulse=1+Math.sin(frame/23+p.x)*.035;
+  const r=isObj?23:27,pulse=1+Math.sin(frame/23+p.x)*.035;
   ctx.save();ctx.strokeStyle=isObj?'#ccfcff':'#fff0fc';ctx.lineWidth=3.5;ctx.shadowColor='#432664';ctx.shadowBlur=5;
   ctx.beginPath();ctx.moveTo(p.x,p.y+r*.62);ctx.lineTo(isObj?p.x:(p.portrait?p.x:p.face.x),isObj?p.y+31:(p.portrait?p.y:p.face.y-16));ctx.stroke();ctx.shadowBlur=0;
   ctx.translate(p.x,p.y);ctx.shadowColor=isObj?'#56ddeb':'#a446db';ctx.shadowBlur=16;
@@ -210,7 +210,7 @@ function canvasPoint(ev){const r=canvas.getBoundingClientRect();return screenToW
 canvas.addEventListener('pointerdown',ev=>{if(dialogOpen)return;
  const loc=canvasPoint(ev);
  const p=HOTSPOTS.find(x=>(x.hit&&loc.x>=x.hit.x&&loc.x<=x.hit.x+x.hit.w&&loc.y>=x.hit.y&&loc.y<=x.hit.y+x.hit.h)||dist(loc,x)<58);
- if(p){startStation(p.id,true);return}
+ if(p){startStation(p.id,false);return}
  if(isWalkable(loc.x,loc.y))walkTarget=loc;
 });
 function openHotspot(id){if(INTERVIEWS[id])showInterview(id);else openObject(id)}
@@ -227,7 +227,7 @@ window.addEventListener('keyup',ev=>{const d=keyboardDir(ev);if(d)movementHeld.d
 document.querySelectorAll('[data-dir]').forEach(b=>{const dir=b.dataset.dir;const down=ev=>{ev.preventDefault();movementHeld.add(dir);b.setPointerCapture?.(ev.pointerId)};const up=ev=>{ev.preventDefault();movementHeld.delete(dir)};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)});
 $('interactBtn').onclick=actionNear;
 $('resetPosBtn').onclick=()=>{progress.position={...active.start};walkTarget=null;save()};
-$('introGo').onclick=()=>{$('sceneIntro').classList.add('dismissed');startStation(PEOPLE[0].id,true)};
+$('introGo').onclick=()=>{$('sceneIntro').classList.add('dismissed');startStation(PEOPLE[0].id,false)};
 $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ Ton an':'♪ Ton aus';beep()};$('helpBtn').onclick=showHelp;
 $('accountBtn').onclick=()=>{if(role==='teacher')return teacherDashboard();if(role==='student')return studentProfile();authDialog('login')};
 $('scriptGuideBtn').onclick=openScriptGuide;
