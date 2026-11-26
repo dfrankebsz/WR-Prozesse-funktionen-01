@@ -55,7 +55,7 @@ export function equalSecret(a,b){
  const bb=createHash('sha256').update(String(b)).digest();
  return timingSafeEqual(aa,bb);
 }
-export const CLUES=['talk-kaya','talk-roth','talk-neumann','talk-jule','script-main','script-taskbedarf','script-taskanbieter','script-taskbestellung','script-job-kaya','script-job-roth','script-job-neumann','script-goal-cost','script-goal-supply','script-goal-fair','shelf','key','board','note','drawer','accesscard','pc','letter','budget','eco','quality','private','buyer','fair','permission','drawerok','jobs','letterok','tasks','supplier','cash','climate'];
+export const CLUES=["talk-kaya", "talk-roth", "talk-neumann", "talk-jule", "script-main", "script-taskbedarf", "script-taskanbieter", "script-taskbestellung", "script-job-kaya", "script-job-roth", "script-job-neumann", "script-goal-cost", "script-goal-supply", "script-goal-fair", "quality"];
 export function cleanProgress(raw={}){
  const completed=Array.isArray(raw.completed)?[...new Set(raw.completed.filter(x=>MISSIONS.includes(x)))]:[];
  const checked=Array.isArray(raw.checked)?[...new Set(raw.checked.filter(x=>['haupt','aufgaben','jobs','oekonomisch','nachhaltig'].includes(x)))]:[];

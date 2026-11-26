@@ -1,77 +1,65 @@
-# CampusPrint – Einkaufs-Adventure V3
+# CampusPrint – Einkaufs-Adventure V4 (Interviews & Mini-Missionen)
 
-**Spielbarer Prototyp mit einem Raum: Einkauf.** Entwickelt für WR UE 1 und das Gruppenpuzzle; Stand: 26.11.2026.
+**Lehrkräfte-Prototyp mit einem Raum: Einkauf.** Entwickelt für das WR-Gruppenpuzzle mit dem Lückenskript `WR-Betriebliche Grundfunktionen_Ablatt.pptx`, Folie 6. Stand: 26.11.2026.
 
-## Spielprinzip: drei klar getrennte Angebote
+## Spielprinzip
 
-### 1 · Interviews mit Mitarbeitenden – für das Skript
+### 1 · Mitarbeitende interviewen und Skript ausfüllen
 
-Die Lernenden befragen **Frau Kaya (Einkäuferin)**, **Herrn Roth (Einkaufsdisponent)**, **Frau Neumann (Sachbearbeiterin im Einkauf)** und optional **Jule (Qualitätssicherung)**. Je nach Person können sie folgende Fragen stellen:
+Im **neu illustrierten Einkaufsbüro sind alle vier Gesprächspartner tatsächlich sichtbar**. Ein Klick auf eine Person oder deren Sprechblase startet das Interview. Die Seitenleiste bietet denselben Zugriff. Die Lernenden wählen aus vier Fragen:
 
 - Was ist die Hauptaufgabe Ihrer Abteilung?
 - Was sind die Kernaufgaben?
 - Wie heißt Ihre Jobbezeichnung?
 - Welche Ziele verfolgt Ihre Abteilung?
 
-**Nicht jede Person kann alles beantworten.** Die Hauptaufgabe erklärt Kaya. Die Kernaufgaben ergeben sich erst aus den Gesprächen mit Kaya, Roth und Neumann. Die Ziele werden ebenfalls an unterschiedlichen Stellen deutlich. Jule beschreibt ergänzend den Zielkonflikt zwischen niedrigen Einkaufskosten und Qualität. Die Antworten sind bewusst natürlich und kontextbezogen. Die Lernenden übertragen die Erkenntnisse **selbst** in ihre Lücken auf **Folie 6** von `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
+**Bereits gestellte Fragen werden violett markiert**, mit einem Häkchen und der Kennzeichnung „gefragt“. Der Status ist bei Anmeldung geräteübergreifend gespeichert; im Gastmodus im lokalen Browser.
 
-Zu jedem Bereich ist eine freiwillige Hilfe verfügbar: **„Hinweis zum Skript“** zeigt erst nach einem weiteren Klick die **genaue Formulierung** aus dem Unterrichtsskript. Die Hilfe gibt es direkt nach passenden Interviewantworten und über die separate Skriptübersicht.
+Frau Kaya erklärt übergreifende Beschaffung und Lieferantenauswahl; Herr Roth Bedarf, Mengen und Versorgung; Frau Neumann Bestellungen, Lieferungen und Dokumentation; Herr Brandt von der Qualitätssicherung schildert Zielkonflikte. Nicht alle Personen können alle Fragen beantworten. Die Schülerinnen und Schüler erschließen damit Hauptaufgabe, drei Kernaufgaben, drei Jobs, zwei wirtschaftliche Ziele und ökologische/soziale Ziele. Die Antworten sind erzählerisch. Bei Bedarf zeigt **„Hinweis zum Skript“** die genaue Formulierung aus dem Unterrichtsskript, erst nach einem zusätzlichen Klick.
 
-### 2 · Sechs Mini-Missionen – Wissen anwenden
+### 2 · Sechs Mini-Missionen
 
-Die eigenständigen Mini-Missionen aus V1 sind zurück. Sie erscheinen in einem separaten Mission-Board und können ohne Gespräch, Schlüssel oder Rätsel direkt gestartet werden:
+Alle sechs bewährten Aufgaben bleiben als zweiter, eigenständiger Lernweg bestehen:
 
-| Nr. | Mini-Mission | Mechanik |
-| --- | --- | --- |
-| 1 | Was gehört zum Einkauf? | Mehrfachauswahl |
-| 2 | Ein Auftrag muss geplant werden | Schritte ordnen |
-| 3 | Die Lieferantenentscheidung | Entscheidung / Einzelauswahl |
-| 4 | Wer macht welchen Job? | Zuordnen |
-| 5 | Rabatt oder Lieferfähigkeit? | Entscheidung / Einzelauswahl |
-| 6 | Verantwortung beim Einkauf | Mehrfachauswahl |
+| Mini-Mission | Mechanik |
+| --- | --- |
+| Was gehört zum Einkauf? | Mehrfachauswahl |
+| Ein Auftrag muss geplant werden | Reihenfolge |
+| Die Lieferantenentscheidung | Einzelauswahl |
+| Wer macht welchen Job? | Zuordnung |
+| Rabatt oder Lieferfähigkeit? | Einzelauswahl |
+| Verantwortung beim Einkauf | Mehrfachauswahl |
 
-Pro erstmalig richtig gelöster Mission **75 XP und 12 Coins**. Wiederholen ist möglich, bringt aber keine zusätzlichen Punkte. Die Aufgaben sind von den Interviews und Bonusrätseln vollständig **unabhängig**.
+Erstmaliger Abschluss: 75 XP und 12 Coins, erneutes Üben jederzeit möglich.
 
-### 3 · Gegenstände und Point-and-Click-Boni – freiwillig
+**Es gibt keinerlei interaktive Gegenstände, Schubladen, Briefe, Bildschirme, Schlüssel oder Bonusgegenstände.** Die Raumgrafik zeigt zur realistischen Atmosphäre Möbel, Muster und Computer, diese sind aber nicht anklickbar. Interaktiv sind nur vier Personen und die sechs Mini-Missionen im Aufgabenboard.
 
-Materialregal, Planungstafel, Pinnwand, verschlossene Lernschublade, freigegebener Demo-PC, Briefumschläge, Budgetnotiz und Nachhaltigkeitsecke können erkundet werden. Die Rätselkette lautet:
+## Bedienung
 
-**Stoffmuster untersuchen → Schlüssel finden → Lernschublade öffnen → PIN 7392 auf Zugangskarte finden → Demo-PC öffnen.**
+- Startauswahl **Handy** oder **PC/Tablet**.
+- Bewegung über **WASD/Pfeiltasten**, Mausklick auf Boden, oder **Touch-Steuerkreuz**. Mit **E** bzw. AKTION eine Person in Reichweite ansprechen.
+- Person direkt im Bild, Sprechblase oder Eintrag in der Interviewliste anwählen. Beim Auswählen bewegt sich die Figur zu einem erreichbaren Gesprächspunkt.
+- XP, Coins, Level, Erfolge und Avatar-Outfits als spielerische Motivation.
+- Gastmodus ohne Konto; Schülerkonten mit Klasse, Nickname und Passwort für synchronisierten Fortschritt.
 
-Ein vertraulicher Personalbrief wird nicht für das Spiel geöffnet. Stattdessen ist ein ausdrücklich für Lernende bestimmter Musterbrief zugänglich. Budget- und Nachhaltigkeitsnotizen bieten Entscheidungen und verdeckte Zielkonflikte. **Keine Bonusaktivität sperrt notwendige Skriptinformationen oder die Mini-Missionen.**
+## Github-Upload & Netlify
 
-### Spielwelt und Bedienung
+1. ZIP **entpacken** und Inhalt ins GitHub-Repository hochladen, wobei `package.json` und `netlify.toml` im Repo-Stammverzeichnis liegen. Das generierte `dist/` und `node_modules/` gehören nicht ins Repository.
+2. In Netlify das GitHub-Repository importieren oder die bestehende Site damit aktualisieren. Die `netlify.toml` enthält die Build-, Publish- und Functions-Pfade.
+3. Unter Netlify-Umgebungsvariablen `TEACHER_ACCESS_CODE` als geheimen Wert von **mindestens 12 Zeichen** festlegen. Nicht im Repo speichern.
+4. Netlify deployen und Schülerlogin/Lehrerübersicht in der tatsächlichen Umgebung prüfen.
 
-- Begehbarer Einkaufsraum mit einer Spielfigur, Interviews (violette Symbole) und Bonusgegenständen (blaue Symbole).
-- Erste Frage: **Handy** oder **PC/Tablet**. Umstellen später in der Hilfe möglich.
-- Bewegung über **WASD/Pfeiltasten**, Klick/Touch auf Boden oder Gegenstände, Taste **E** und auf Handys per Steuerkreuz.
-- XP, Coins, Avatar-Outfits, Level, Erfolge und Inventar; Notiz-Checkliste zur selbstständigen Kontrolle.
-- Nur der **Einkaufsraum** ist implementiert. Die anderen vier Unternehmensabteilungen folgen erst nach Prüfung des Prototyps.
+Keine Supabase-Datenbank, kein SQL-Editor und keine allgemeine AUTH-Variable: Die Serverfunktionen verwenden **Netlify Functions und Netlify Blobs**.
 
-## GitHub und Netlify
-
-1. ZIP **entpacken** und Inhalt **mit Ordnerstruktur** in ein GitHub-Repository hochladen. Im Repository müssen `package.json` und `netlify.toml` auf oberster Ebene liegen. `dist` und `node_modules` wurden bewusst nicht ins ZIP gepackt.
-2. In Netlify das GitHub-Repository importieren (oder bei bestehender Site das aktualisierte Repository bereitstellen). `netlify.toml` setzt Build und Functions-Pfad automatisch.
-3. Unter den Netlify-Umgebungsvariablen `TEACHER_ACCESS_CODE` als geheimen Wert von **mindestens zwölf Zeichen** anlegen. Nicht ins GitHub-Repository eintragen.
-4. Bereitstellung ausführen. Für lokale statische Tests `npm run build`; für lokale Function-Tests `netlify dev` nutzen.
-
-**Keine Supabase-Datenbank, kein SQL-Editor und keine allgemeine AUTH-Variable erforderlich.** Die Speicherung erfolgt mit **Netlify Functions und Netlify Blobs**.
-
-### Benutzer und Fortschritt
-
-- **Gastmodus** ohne Login mit lokalem Speicher im Browser.
-- **Schülerzugang** mit Klasse, Nickname und Passwort (mindestens acht Zeichen). Angemeldete Lernende können von verschiedenen Geräten weiterspielen; Änderungen werden serverseitig gespeichert.
-- **Lehrerzugang** über `TEACHER_ACCESS_CODE`. Pro Klasse können Fortschritte eingesehen, einzelne oder alle Fortschritte zurückgesetzt, Passwörter neu vergeben und Nutzerkonten gelöscht werden.
-- Sicherheitsmechanismen aus V2 bleiben erhalten: scrypt-Passworthashes, HTTP-only-Sitzungscookies, serverseitige Login-Ratenbegrenzung. Keine Schüler-Klarnamen verlangen.
-- **Bei der Umstellung von V2 auf V3** sind die Fachmissionen jetzt *andere* eigenständige Aufgaben. Bereits in V2 als abgeschlossen markierte gleichnamige Missionen können technisch weiter als abgeschlossen erscheinen; **vor einer neuen Unterrichtserprobung den Fortschritt im Lehrerzugang zurücksetzen**.
+**Lehrkraftfunktionen:** Klassenübersicht, gestellte Fragen, Missionen und XP, Fortschritte löschen, Schülerkonten entfernen, Passwörter zurücksetzen. Im Browser wird ausschließlich Nickname und Klasse verlangt, keine Klarnamen. Prüfen Sie vor schulinternem Einsatz den Datenschutz und die Schulvorgaben (auch pseudonyme Nutzungsdaten können personenbezogen sein).
 
 ## Fachlicher Abgleich
 
-Grundlage ist `WR-Betriebliche Grundfunktionen_Skript.pptx`, Folie 6 (Einkauf), und das dazugehörige Arbeitsblatt. In der Lehrkraft-PowerPoint sind die Hauptaufgaben der Folien **6 (Einkauf)** und **7 (Vertrieb)** gegeneinander vertauscht. Im Adventure ist die **fachlich richtige** Hauptaufgabe hinterlegt.
+Basis: `WR-Betriebliche Grundfunktionen_Skript.pptx` Folie 6 und das korrespondierende Arbeitsblatt. Die Hauptaufgaben von Einkauf und Vertrieb sind in der Lösungspowerpoint auf den Folien 6 und 7 gegeneinander vertauscht. Hier wird die fachlich korrekte Einkaufsaufgabe verwendet.
 
-Zielkonflikte werden angedeutet: **Einkauf ↔ Produktion/Qualität** (Preis/Qualität), **Einkauf ↔ Buchhaltung** (Rabatt/Liquidität), **Einkauf ↔ Vertrieb** (Preis/Liefertermin). Der Schwerpunkt der Interviews bleibt jedoch *Abteilungswissen*, nicht die Lösung dieser Konflikte.
+Zielkonflikte zwischen Einkauf und Produktion/Qualität (Preis / Qualität), Einkauf und Vertrieb (Termintreue) und Einkauf und Buchhaltung (Kapitalbindung) klingen in Interviews und Missionen an.
 
-## Tests
+## Projekt prüfen
 
 ```sh
 npm install
@@ -79,6 +67,6 @@ npm run build
 npm test
 ```
 
-Das Spiel kann ohne Netlify-Backend als Gast in einem lokalen Webserver getestet werden. Die echten Netlify-Blobs-Datenbankfunktionen müssen nach dem Deployment geprüft werden; Tests mit simuliertem Backend beweisen kein produktives Netlify-Deployment. Vor schulweitem Einsatz Datenschutz, Auftragsverarbeitung, Aufbewahrungs-/Löschfristen und die Regelungen der Schule prüfen: Auch Klasse + Nickname + Fortschritt können personenbezogene Daten sein.
+Für einen wirklichen Cloud-End-to-End-Test müssen Netlify Functions und Blobs nach Deployment überprüft werden. Lokale Simulationen ersetzen keinen Test auf Netlify oder mit einem echten iPhone/Safari.
 
-Die Raumgrafik wurde für den Prototyp eigens generiert. KI-gestützte Implementierung GPT-6, 26.11.2026. **Fachliche Freigabe durch die Lehrkraft.**
+KI-Unterstützung: GPT-6, 26.11.2026. **Fachliche Freigabe und Einsatzverantwortung: Lehrkraft.**

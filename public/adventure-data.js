@@ -9,23 +9,17 @@ export const STATIONS=[
  {id:'budget',icon:'💶',label:'Rabatt oder Lieferfähigkeit?',type:'single',topic:'Wirtschaftliche Ziele',question:'Ein sehr günstiger Lieferant kann erst nach dem Produktionstermin liefern. Was ist die sinnvollste Entscheidung?',options:['Nur wegen des Preises trotzdem dort bestellen.','Kosten und zuverlässige Materialversorgung gemeinsam berücksichtigen.','Bestellungen grundsätzlich bis zum letzten Tag verschieben.'],correct:1,success:'Richtig: Niedrige Kosten und sichere Materialversorgung müssen zusammenpassen.'},
  {id:'umwelt',icon:'🌿',label:'Verantwortung beim Einkauf',type:'multi',topic:'Nichtwirtschaftliche Ziele',question:'Welche Maßnahmen unterstützen die sozialen und ökologischen Ziele des Einkaufs?',options:['Bei Materialien die Umweltauswirkungen berücksichtigen.','Auf Informationen zu Arbeitsbedingungen verzichten.','Faire Lieferbedingungen mit Nachweisen überprüfen.','Ausschließlich nach dem niedrigsten Preis entscheiden.'],correct:[0,2],success:'Richtig: Umweltschonende Materialien und faire Lieferbedingungen gehören zu den nichtwirtschaftlichen Zielen.'}
 ];
+/** Bildkoordinaten beziehen sich auf das tatsächlich verwendete Raumbild (1586 × 992).
+ * x/y: sichtbare Sprachblase; face: Kopf der abgebildeten Person; approach: erreichbarer Standpunkt der Spielfigur.
+ * hit: interaktives Rechteck der abgebildeten Person, damit Klick auf das Foto/Gemälde genauso funktioniert.
+ */
 export const PEOPLE=[
- {id:'kaya',name:'Frau Kaya',job:'Einkäuferin',icon:'👩‍💼',x:979,y:487},
- {id:'roth',name:'Herr Roth',job:'Einkaufsdisponent',icon:'👨‍💼',x:889,y:522},
- {id:'neumann',name:'Frau Neumann',job:'Sachbearbeiterin Einkauf',icon:'👩‍💻',x:499,y:614},
- {id:'jule',name:'Jule',job:'Qualitätssicherung (Gast)',icon:'👩‍🔧',x:913,y:647}
+ {id:'kaya',name:'Frau Kaya',job:'Einkäuferin',icon:'💬',x:1070,y:122,face:{x:1126,y:218},approach:{x:975,y:506},hit:{x:1060,y:165,w:135,h:210}},
+ {id:'roth',name:'Herr Roth',job:'Einkaufsdisponent',icon:'💬',x:630,y:180,face:{x:522,y:187},approach:{x:610,y:465},hit:{x:460,y:149,w:117,h:340}},
+ {id:'neumann',name:'Frau Neumann',job:'Sachbearbeiterin Einkauf',icon:'💬',x:308,y:532,face:{x:167,y:563},approach:{x:478,y:678},hit:{x:82,y:500,w:210,h:318}},
+ {id:'jule',name:'Herr Brandt',job:'Qualitätssicherung (Gast)',icon:'💬',x:1363,y:124,face:{x:1310,y:220},approach:{x:1016,y:525},hit:{x:1244,y:161,w:145,h:211}}
 ];
-export const HOTSPOTS=[
- ...PEOPLE.map(p=>({id:p.id,icon:'💬',label:p.name,x:p.x,y:p.y,kind:'person'})),
- {id:'regal',icon:'📦',label:'Materialregal',x:481,y:421,kind:'object'},
- {id:'plan',icon:'📋',label:'Planungstafel',x:762,y:361,kind:'object'},
- {id:'notiz',icon:'📌',label:'Pinnwand',x:848,y:377,kind:'object'},
- {id:'schublade',icon:'🗝️',label:'Schublade',x:572,y:755,kind:'object'},
- {id:'terminal',icon:'💻',label:'Demo-PC',x:463,y:661,kind:'object'},
- {id:'brief',icon:'✉️',label:'Brief',x:1046,y:557,kind:'object'},
- {id:'budget',icon:'📊',label:'Budgetnotiz',x:737,y:694,kind:'object'},
- {id:'umwelt',icon:'🌿',label:'Material-Ecke',x:1001,y:791,kind:'object'}
-];
+export const HOTSPOTS=PEOPLE.map(p=>({...p,kind:'person',label:p.name}));
 export const CATEGORIES=[['haupt','Hauptaufgabe des Einkaufs'],['aufgaben','Drei Kernaufgaben'],['jobs','Drei typische Jobs'],['oekonomisch','Zwei wirtschaftliche Ziele'],['nachhaltig','Soziale / ökologische Ziele']];
 export const SCRIPT_HINTS={
  haupt:[['Hauptaufgabe der Abteilung','Der Einkauf sorgt dafür, dass das Unternehmen benötigte Materialien, Waren und Dienstleistungen zur richtigen Zeit und in geeigneter Qualität erhält.']],
@@ -34,13 +28,11 @@ export const SCRIPT_HINTS={
  oekonomisch:[['Wirtschaftliches Ziel 1','Einkaufskosten möglichst gering halten'],['Wirtschaftliches Ziel 2','Materialversorgung zuverlässig sicherstellen']],
  nachhaltig:[['Soziales / ökologisches Ziel','Umweltfreundliche Materialien und faire Lieferbedingungen fördern']]
 };
+/** Nur Interview-/Skriptinformationen; keine Gegenstandsfunde. */
 export const CLUE_NAMES={
- 'talk-kaya':'Interview: Frau Kaya','talk-roth':'Interview: Herr Roth','talk-neumann':'Interview: Frau Neumann','talk-jule':'Interview: Jule',
+ 'talk-kaya':'Interview: Frau Kaya','talk-roth':'Interview: Herr Roth','talk-neumann':'Interview: Frau Neumann','talk-jule':'Interview: Herr Brandt',
  'script-main':'Hauptaufgabe erfahren','script-taskbedarf':'Bedarfsplanung erfahren','script-taskanbieter':'Lieferantenvergleich erfahren','script-taskbestellung':'Bestellablauf erfahren',
  'script-job-kaya':'Beruf: Einkäufer/in','script-job-roth':'Beruf: Einkaufsdisponent/in','script-job-neumann':'Beruf: Sachbearbeiter/in',
- 'script-goal-cost':'Ziel: Kosten','script-goal-supply':'Ziel: Versorgung','script-goal-fair':'Ziel: Fairness & Umwelt',
- shelf:'Bestandsnotiz',key:'Schubladenschlüssel',board:'Produktionsplanung',note:'Pinnwandnotiz',drawer:'Geheime Schublade',accesscard:'Demo-PC-Karte',pc:'Demo-PC geöffnet',letter:'Musterbrief geprüft',budget:'Budgetnotiz',eco:'Nachhaltigkeits-Notiz',quality:'Qualitätshinweis',private:'Vertraulicher Brief respektiert',
- buyer:'Alte Lieferantenspur',fair:'Alte Lieferantennotiz',permission:'Alte Freigabenotiz',drawerok:'Alte Schubladennotiz',jobs:'Alte Berufsspur',letterok:'Alte Briefnotiz',tasks:'Alte Aufgabenspur',supplier:'Alte Lieferantenspur',cash:'Alte Budgetspur',climate:'Alte Nachhaltigkeitsspur'
+ 'script-goal-cost':'Ziel: Kosten','script-goal-supply':'Ziel: Versorgung','script-goal-fair':'Ziel: Fairness & Umwelt','quality':'Zielkonflikt mit Qualität',
 };
-export const PUZZLE_PIN='7392';
 export const OUTFITS={classic:{name:'Classic',color:'#5fb9fe',cost:0},mint:{name:'Mint',color:'#54dba5',cost:24},sunset:{name:'Sunset',color:'#f68f8b',cost:48},violet:{name:'Violet',color:'#aa8dff',cost:72}};

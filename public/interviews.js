@@ -19,7 +19,7 @@ export const INTERVIEWS={
    tasks:{text:'„Ich hole Angebote ein, erfasse Bestellungen und überwache Lieferungen. Wenn Ware nicht ankommt, nehme ich Kontakt mit dem Lieferanten auf. Den Bedarf hat zuvor Herr Roth berechnet.“',clues:['script-taskbestellung']},
    goals:{text:'„Ein guter Preis ist nützlich, aber eine verpasste Lieferung kostet uns häufig mehr: Die Produktion wartet und der Vertrieb muss den Kunden vertrösten. Wir versuchen beides im Blick zu behalten.“',clues:['script-goal-cost','script-goal-supply']}
   },missing:{main:'„Frau Kaya kann die Aufgabe des Einkaufs insgesamt besser zusammenfassen.“'}},
- jule:{name:'Jule',role:'Qualitätssicherung · zu Besuch',intro:'„Ich komme aus der Qualitätssicherung und prüfe, ob die bestellten Textilien gut bedruckbar sind.“',
+ jule:{name:'Herr Brandt',role:'Qualitätssicherung · zu Besuch',intro:'„Ich komme aus der Qualitätssicherung und prüfe, ob die bestellten Textilien gut bedruckbar sind.“',
   answers:{
    job:{text:'„Ich arbeite in der Qualitätssicherung, nicht im Einkauf. Meine Aufgabe ist die Kontrolle der Produktqualität. Über die drei typischen Einkaufsberufe fragen Sie bitte die Beschäftigten dort.“',clues:['talk-jule']},
    goals:{text:'„Wenn der Einkauf nur die billigsten Hoodies auswählt, kann bei uns viel Ausschuss entstehen. Dann spart man beim Preis, verliert aber Zeit und Material. Wir brauchen geeignete Stoffe, auch wenn sie etwas mehr kosten.“',clues:['quality']}

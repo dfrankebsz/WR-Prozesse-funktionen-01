@@ -1,11 +1,14 @@
-import { STATIONS, PEOPLE, HOTSPOTS, CATEGORIES, SCRIPT_HINTS, CLUE_NAMES, OUTFITS, PUZZLE_PIN } from './adventure-data.js';
-import { getScene, ORDER_TASKS, JOB_ROLES, JOB_TASKS } from './story.js';
+import { STATIONS, PEOPLE, HOTSPOTS, CATEGORIES, SCRIPT_HINTS, CLUE_NAMES, OUTFITS } from './adventure-data.js';
+import { ORDER_TASKS, JOB_ROLES, JOB_TASKS } from './mission-data.js';
 import { INTERVIEWS, QUESTIONS } from './interviews.js';
 
 const $ = id => document.getElementById(id);
 const esc = val => String(val??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const WIDTH=1586, HEIGHT=992;
 const knownClues=Object.keys(CLUE_NAMES);
+const askKey=(personId,question)=>`ask-${personId}-${question}`;
+const askedCount=personId=>QUESTIONS.filter(([q])=>progress.choices[askKey(personId,q)]==='done').length;
+
 const defaultProgress=()=>({completed:[],checked:[],clues:[],choices:{},outfit:'classic',position:{x:767,y:766},epoch:'',xp:0,coins:0});
 function cleanProgress(raw){
  const d=defaultProgress();if(!raw||typeof raw!=='object')return d;
@@ -31,9 +34,9 @@ function showDialog(html,{locked=false}={}){dialogOpen=true;dialogLock=locked;$(
 function closeDialog(){if(dialogLock)return;dialogOpen=false;$('overlay').classList.add('hidden');$('overlay').setAttribute('aria-hidden','true')}
 $('closeDialog').onclick=closeDialog;
 $('overlay').addEventListener('click',ev=>{if(ev.target===$('overlay'))closeDialog()});
-function onboarding(){showDialog(`<span class="mission-badge">CAMPUSPRINT · DETEKTIVABENTEUER</span><h2>Wie möchten Sie das Adventure spielen?</h2><p>Wählen Sie die Darstellung passend zum Gerät. Anschließend bewegen Sie sich durch den Einkauf. Die Interviews helfen beim Arbeitsblatt; Mini-Missionen prüfen Ihr Wissen. Raumrätsel sind freiwillige Extras.</p><div class="device-options"><button class="device-card" data-device="mobile"><span class="device-icon">📱</span><strong>Handy</strong><span>Touch-Steuerkreuz und größerer Ausschnitt</span></button><button class="device-card" data-device="desktop"><span class="device-icon">💻</span><strong>PC / Tablet</strong><span>Gesamter Raum, Maus, Tastatur oder Touch</span></button></div><p class="micro">Ohne Anmeldung funktioniert der Gastmodus. Mit einem Schülerkonto lässt sich der Fortschritt auf anderen Geräten fortsetzen.</p>`,{locked:!device});document.querySelectorAll('[data-device]').forEach(b=>b.onclick=()=>setDevice(b.dataset.device))}
+function onboarding(){showDialog(`<span class="mission-badge">CAMPUSPRINT · DETEKTIVABENTEUER</span><h2>Wie möchten Sie das Adventure spielen?</h2><p>Wählen Sie die Darstellung passend zum Gerät. Anschließend bewegen Sie sich durch den Einkauf. Die Interviews helfen beim Arbeitsblatt; Mini-Missionen prüfen Ihr Wissen.</p><div class="device-options"><button class="device-card" data-device="mobile"><span class="device-icon">📱</span><strong>Handy</strong><span>Touch-Steuerkreuz und größerer Ausschnitt</span></button><button class="device-card" data-device="desktop"><span class="device-icon">💻</span><strong>PC / Tablet</strong><span>Gesamter Raum, Maus, Tastatur oder Touch</span></button></div><p class="micro">Ohne Anmeldung funktioniert der Gastmodus. Mit einem Schülerkonto lässt sich der Fortschritt auf anderen Geräten fortsetzen.</p>`,{locked:!device});document.querySelectorAll('[data-device]').forEach(b=>b.onclick=()=>setDevice(b.dataset.device))}
 function setDevice(value){device=value;localStorage.setItem('cp-device',value);document.body.classList.toggle('mode-mobile',value==='mobile');document.body.classList.toggle('mode-desktop',value==='desktop');dialogLock=false;closeDialog();resize();renderUI()}
-function showHelp(){showDialog(`<span class="mission-badge">SPIELANLEITUNG</span><h2>Zwei Lernwege und freiwillige Extras</h2><div class="facts"><div class="fact"><span class="fact-icon">🎮</span><span>Bewegen: <b>WASD/Pfeiltasten</b>, Mausklick auf den Boden oder <b>Touch-Steuerkreuz</b>. In der Nähe eines Symbols: <b>E / AKTION</b>.</span></div><div class="fact"><span class="fact-icon">💬</span><span>Ermitteln: Sprechen Sie mit Frau Kaya, Herrn Roth und Frau Neumann. Stellen Sie Fragen zu Aufgaben, Berufen und Zielen und vervollständigen Sie Folie 6.</span></div><div class="fact"><span class="fact-icon">🗝️</span><span>Rätsel: Sechs eigenständige Mini-Missionen prüfen Ihr Wissen. Schlüssel, Schublade, Brief und Demo-PC sind freiwillige Bonus-Rätsel – keine Voraussetzung für das Arbeitsblatt.</span></div><div class="fact"><span class="fact-icon">✎</span><span>Arbeitsblatt: Erschließen Sie die Aussagen zunächst aus dem Kontext. Falls Sie bei einem Thema nicht weiterkommen, wählen Sie <b>Hinweis zum Skript</b>. Nur dann erscheint die genaue Fachformulierung für Folie 6.</span></div><div class="fact"><span class="fact-icon">☁</span><span>Gastmodus speichert lokal. Ein Schülerkonto synchronisiert über Netlify. Rätsel werden nicht benotet.</span></div></div><h3>Darstellung ändern</h3><div class="dialog-actions"><button class="secondary-btn" id="switchMobile">📱 Handy</button><button class="secondary-btn" id="switchDesktop">💻 PC / Tablet</button></div>`);$('switchMobile').onclick=()=>setDevice('mobile');$('switchDesktop').onclick=()=>setDevice('desktop')}
+function showHelp(){showDialog(`<span class="mission-badge">SPIELANLEITUNG</span><h2>Interviews und Mini-Missionen</h2><div class="facts"><div class="fact"><span class="fact-icon">🎮</span><span>Bewegen: <b>WASD/Pfeiltasten</b>, Mausklick auf den Boden oder <b>Touch-Steuerkreuz</b>. In der Nähe eines Symbols: <b>E / AKTION</b>.</span></div><div class="fact"><span class="fact-icon">💬</span><span>Ermitteln: Sprechen Sie mit Frau Kaya, Herrn Roth und Frau Neumann. Stellen Sie Fragen zu Aufgaben, Berufen und Zielen und vervollständigen Sie Folie 6.</span></div><div class="fact"><span class="fact-icon">★</span><span>Mini-Missionen: Sechs eigenständige Aufgaben prüfen Ihr Wissen. Lösen Sie sie nach den Interviews oder zwischendurch.</span></div><div class="fact"><span class="fact-icon">✎</span><span>Arbeitsblatt: Erschließen Sie die Aussagen zunächst aus dem Kontext. Falls Sie bei einem Thema nicht weiterkommen, wählen Sie <b>Hinweis zum Skript</b>. Nur dann erscheint die genaue Fachformulierung für Folie 6.</span></div><div class="fact"><span class="fact-icon">☁</span><span>Gastmodus speichert lokal. Ein Schülerkonto synchronisiert über Netlify. Mini-Missionen werden nicht benotet.</span></div></div><h3>Darstellung ändern</h3><div class="dialog-actions"><button class="secondary-btn" id="switchMobile">📱 Handy</button><button class="secondary-btn" id="switchDesktop">💻 PC / Tablet</button></div>`);$('switchMobile').onclick=()=>setDevice('mobile');$('switchDesktop').onclick=()=>setDevice('desktop')}
 
 function toast(message){const n=document.createElement('div');n.className='confetti';n.style.left='50%';n.style.top='8%';n.style.fontSize='13px';n.style.padding='10px 14px';n.style.borderRadius='12px';n.style.background='#202c51';n.style.border='1px solid #ffdc8d';n.textContent=message;$('sceneWrap').appendChild(n);setTimeout(()=>n.remove(),2000)}
 function getMission(id){return STATIONS.find(s=>s.id===id)}
@@ -44,17 +47,17 @@ function renderUI(){
  $('progressBar').style.width=progress.completed.length/STATIONS.length*100+'%';
  $('progressText').textContent=`${progress.completed.length} von ${STATIONS.length} Mini-Missionen gelöst`;
  $('interviewCount').textContent=`${interviewsDone} / ${PEOPLE.length} Gespräche geführt`;
- $('interviewList').innerHTML=PEOPLE.map(p=>`<button class="quest-btn interview-link ${progress.clues.includes('talk-'+p.id)?'done':''}" data-person="${p.id}"><span class="q-icon">💬</span><span class="q-label">${esc(p.name)}<small>${p.id==='jule'?'Besuch aus anderer Abteilung':'Mitarbeitende im Einkauf'}</small></span><span class="q-state">${progress.clues.includes('talk-'+p.id)?'✓':'›'}</span></button>`).join('');
+ $('interviewList').innerHTML=PEOPLE.map(p=>{const count=askedCount(p.id); const stateClass=count===QUESTIONS.length?'done':(count>0?'partial':''); return `<button class="quest-btn interview-link ${stateClass}" data-person="${p.id}"><span class="q-icon">💬</span><span class="q-label">${esc(p.name)}<small>${p.id==='jule'?'Besuch aus anderer Abteilung':'Mitarbeitende im Einkauf'} · ${count} / ${QUESTIONS.length} Fragen</small></span><span class="q-state">${count===QUESTIONS.length?'✓':count>0?count:'›'}</span></button>`}).join('');
  $('interviewList').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>startStation(b.dataset.person,true));
  $('questList').innerHTML=STATIONS.map((m,i)=>`<button class="quest-btn ${progress.completed.includes(m.id)?'done':''}" data-mission="${m.id}"><span class="q-icon">${m.icon}</span><span class="q-label"><small>MINI-MISSION ${i+1}</small>${esc(m.label)}</span><span class="q-state">${progress.completed.includes(m.id)?'✓':'›'}</span></button>`).join('');
  $('questList').querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>openMission(b.dataset.mission));
  $('notebook').innerHTML=CATEGORIES.map(([id,label])=>`<label class="notebook-item"><input type="checkbox" data-check="${id}" ${progress.checked.includes(id)?'checked':''}/>${esc(label)}</label>`).join('');
  $('notebook').querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{progress.checked=b.checked?[...progress.checked,b.dataset.check]:progress.checked.filter(c=>c!==b.dataset.check);save()});
- $('inventory').innerHTML=progress.clues.length?progress.clues.map(id=>`<span class="evidence-tag">${esc(CLUE_NAMES[id])}</span>`).join(''):'<span class="micro">Noch keine Gesprächsnotizen oder Bonusfunde.</span>';
  $('outfits').innerHTML=Object.entries(OUTFITS).map(([id,o])=>`<button class="outfit ${progress.outfit===id?'selected':''}" data-outfit="${id}" title="${esc(o.name)} · ${o.cost} Coins"><span class="avatar-icon" style="--outfit:${o.color}"></span><small>${o.cost===0?'frei':o.cost+' ◈'}</small></button>`).join('');
  $('outfits').querySelectorAll('[data-outfit]').forEach(b=>b.onclick=()=>{const id=b.dataset.outfit;if(progress.coins<OUTFITS[id].cost){toast('Benötigt: '+OUTFITS[id].cost+' Coins');return}progress.outfit=id;save();beep()});
  $('levelLabel').textContent=`Level ${Math.floor(progress.xp/160)+1} · ${progress.completed.length===STATIONS.length?'Einkaufsprofi':progress.completed.length>=3?'Spurensucher/in':'Detektiv/in'}`;
- const badges=[{name:'Erstes Interview',yes:interviewsDone>0},{name:'Alle Interviews',yes:interviewsDone===PEOPLE.length},{name:'Schlüsseljäger/in',yes:progress.clues.includes('key')},{name:'Computer geknackt',yes:progress.clues.includes('pc')},{name:'Drei Mini-Missionen',yes:progress.completed.length>=3},{name:'Abteilung gemeistert',yes:progress.completed.length===STATIONS.length}];
+ const totalAsked=PEOPLE.reduce((sum,p)=>sum+askedCount(p.id),0);
+ const badges=[{name:'Erstes Interview',yes:interviewsDone>0},{name:'Vier Fragen gestellt',yes:totalAsked>=4},{name:'Alle Mitarbeitenden gesprochen',yes:interviewsDone===PEOPLE.length},{name:'Drei Mini-Missionen',yes:progress.completed.length>=3},{name:'Abteilung gemeistert',yes:progress.completed.length===STATIONS.length}];
  $('achievements').innerHTML=badges.map(a=>`<span class="achievement ${a.yes?'unlocked':'locked'}">${a.yes?'✦':'◇'} ${esc(a.name)}</span>`).join('');
  $('syncStatus').textContent=role==='student'?`Angemeldet: ${user?.nick||'Schüler/in'} · Klasse ${user?.klasse||''} · Cloud-Speicherung aktiv`:role==='teacher'?'Lehrerzugang aktiv · Fortschritte abrufbar':'Gastmodus · Fortschritt nur auf diesem Gerät';
  $('syncButton').textContent=role==='teacher'?'Lehrerdashboard öffnen':role==='student'?'Mein Profil öffnen':'Anmelden / Fortschritt sichern';
@@ -82,35 +85,26 @@ function showInterview(personId,question=''){
  collect('talk-'+personId);
  const q=QUESTIONS.find(item=>item[0]===question);
  const answer=p.answers[question];
- if(q){for(const clue of (answer?.clues||[]))collect(clue)}
+ if(q){
+  const key=askKey(personId,question);
+  if(progress.choices[key]!=='done'){progress.choices[key]='done';save()}
+  for(const clue of (answer?.clues||[]))collect(clue);
+ }
  const text=q?(answer?.text||p.missing?.[question]||'„Das können meine Kolleginnen und Kollegen besser beantworten. Schauen Sie sich bei ihnen um.“'):p.intro;
  const topic=q&&answer?question==='goals'?(personId==='roth'?'oekonomisch':'nachhaltig'):ANSWER_TOPIC[question]:null;
- showDialog(`<span class="mission-badge">💬 INTERVIEW · ${personId==='jule'?'GAST IM EINKAUF':'EINKAUF'}</span><h2>${esc(p.name)}</h2><p class="micro">Sie befragen eine Person. Die Antworten helfen beim Skript – dies ist ein Interview, keine Mini-Mission.</p><div class="story-box dialogue-story"><p>${esc(text)}</p></div>${q?`<button class="secondary-btn" id="backInterview">↶ Weitere Fragen stellen</button>`:`<h3>Welche Frage möchten Sie stellen?</h3><div class="adventure-options">${QUESTIONS.map(([key,label])=>`<button class="story-choice" data-question="${key}"><span class="choice-arrow">❯</span><span>${esc(label)}</span></button>`).join('')}</div>`}${topic?scriptHintMarkup(topic,personId,question):''}<div class="dialog-actions"><button class="secondary-btn" id="exitInterview">Gespräch beenden</button></div>`);
- if(q)$('backInterview').onclick=()=>showInterview(personId);
+ const count=askedCount(personId);
+ const buttons=QUESTIONS.map(([key,label])=>{const asked=progress.choices[askKey(personId,key)]==='done';const current=question===key;
+  return `<button type="button" class="story-choice ${asked?'asked':''} ${current?'current':''}" data-question="${key}" aria-label="${esc(label)}${asked?' – bereits gefragt':''}"><span class="choice-arrow">${asked?'✓':'❯'}</span><span>${esc(label)}</span><span class="asked-tag">${asked?'gefragt':'neu'}</span></button>`;
+ }).join('');
+ showDialog(`<span class="mission-badge">💬 INTERVIEW · ${personId==='jule'?'GAST AUS DER QUALITÄTSSICHERUNG':'EINKAUF'}</span><h2>${esc(p.name)}</h2><p class="micro">${count} von ${QUESTIONS.length} Fragen gestellt · <b>Violett = bereits gefragt</b>. Jede Person berichtet aus ihrem Aufgabenbereich.</p><div class="story-box dialogue-story"><p>${esc(text)}</p></div><h3>Ihre Fragen an ${esc(p.name)}</h3><div class="adventure-options interview-questions">${buttons}</div>${topic?scriptHintMarkup(topic,personId,question):''}<div class="dialog-actions"><button class="secondary-btn" id="exitInterview">Gespräch beenden</button></div>`);
  document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>showInterview(personId,b.dataset.question));
  $('exitInterview').onclick=closeDialog;wireHint();
-}
-function showObjectScene(id,node='start'){
- if(id==='notiz'&&node==='start')collect('note');
- if(id==='schublade'&&node==='oeffnen'&&progress.clues.includes('key'))collect('drawer');
- const sc=getScene(id,node,progress);
- const marker=HOTSPOTS.find(h=>h.id===id);
- let html=`<span class="mission-badge">${esc(marker?.icon||'✦')} BONUS · ${esc(sc.tag)}</span><h2>${esc(sc.title)}</h2><p class="micro">Freiwilliger Fundort. Die Lösungen zum Arbeitsblatt erhalten Sie unabhängig davon in den Interviews.</p><div class="story-box dialogue-story"><p>${esc(sc.text)}</p></div>`;
- if(sc.puzzle==='pin')html+=`<div class="puzzle-panel"><label class="field">Vierstelliger Demo-PIN<input id="demoPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"/></label><button class="primary-btn" id="pinSubmit">Demo-PC öffnen</button><button class="tiny-btn" id="puzzleHelp">Rätselhinweis</button></div>`;
- html+=`<div class="adventure-options">${(sc.options||[]).map((o,i)=>`<button class="story-choice" data-object-choice="${i}"><span class="choice-arrow">↳</span>${esc(o.label)}</button>`).join('')}</div><div id="puzzleMessage" aria-live="polite"></div><div class="dialog-actions"><button class="secondary-btn" id="bonusExit">Zurück in den Raum</button></div>`;
- showDialog(html);$('bonusExit').onclick=closeDialog;
- document.querySelectorAll('[data-object-choice]').forEach(b=>b.onclick=()=>{const opt=sc.options[Number(b.dataset.objectChoice)];if(opt.choice){progress.choices[id]=opt.choice;save()}if(opt.clue)collect(opt.clue);if(opt.next==='close')closeDialog();else if(opt.next.startsWith('go:')){closeDialog();startStation(opt.next.slice(3),true)}else showObjectScene(id,opt.next)});
- if(sc.puzzle==='pin'){
-  $('pinSubmit').onclick=()=>{if(!progress.clues.includes('accesscard'))return feedback('Suchen Sie zuerst die Zugangskarte in der Lernschublade.');if($('demoPin').value.trim()!==PUZZLE_PIN)return feedback('Der Code stimmt noch nicht. Vergleichen Sie ihn mit der Karte.');collect('pc');showObjectScene('terminal','offen')};
-  $('demoPin').onkeydown=ev=>{if(ev.key==='Enter')$('pinSubmit').click()};
-  $('puzzleHelp').onclick=()=>feedback('Suchen Sie am Materialregal nach dem Schlüssel. Die freigegebene Lernschublade enthält die PIN-Karte.');
- }
 }
 function feedback(message,success=false){const n=$('puzzleMessage')||$('answerFeedback');if(n)n.innerHTML=`<div class="feedback ${success?'good':''}">${esc(message)}</div>`;beep(success)}
 let missionPicks=[],missionOrder=[],missionMatches=[];
 function openMission(id){const m=getMission(id);if(!m)return;
  missionPicks=[];missionOrder=[2,0,1];missionMatches=[];
- showDialog(`<span class="mission-badge">★ EIGENSTÄNDIGE MINI-MISSION</span><h2>${esc(m.label)}</h2><p class="micro">${esc(m.topic)} · unabhängig von Interviews und Bonusgegenständen. Die Interviews helfen Ihnen bei der Lösung.</p><p class="question-title">${esc(m.question)}</p>${missionMarkup(m)}<div id="answerFeedback" aria-live="polite"></div><div class="dialog-actions"><button class="primary-btn" id="checkAnswer">${progress.completed.includes(id)?'Erneut überprüfen':'Mini-Mission lösen · +75 XP'}</button><button class="secondary-btn" id="exitMission">Zurück in den Raum</button></div>`);
+ showDialog(`<span class="mission-badge">★ EIGENSTÄNDIGE MINI-MISSION</span><h2>${esc(m.label)}</h2><p class="micro">${esc(m.topic)} · eigenständig lösbar. Die Interviews helfen Ihnen bei der Lösung.</p><p class="question-title">${esc(m.question)}</p>${missionMarkup(m)}<div id="answerFeedback" aria-live="polite"></div><div class="dialog-actions"><button class="primary-btn" id="checkAnswer">${progress.completed.includes(id)?'Erneut überprüfen':'Mini-Mission lösen · +75 XP'}</button><button class="secondary-btn" id="exitMission">Zurück in den Raum</button></div>`);
  $('exitMission').onclick=closeDialog;wireMission(m);$('checkAnswer').onclick=()=>checkMission(m);
 }
 function missionMarkup(m){
@@ -138,22 +132,36 @@ function checkMission(m){
 }
 
 // Isometrisch illustrierte Spielwelt mit begehbarer Mitte. Die Symbole sind klickbar.
-const solids=[{x:0,y:0,w:499,h:365},{x:505,y:0,w:435,h:320},{x:1035,y:0,w:490,h:415},{x:0,y:530,w:445,h:335},{x:1050,y:548,w:536,h:315},{x:0,y:897,w:1586,h:95}];
-function isWalkable(x,y){if(x<452||x>1030||y<335||y>865)return false;return !solids.some(r=>x>r.x-14&&x<r.x+r.w+14&&y>r.y-10&&y<r.y+r.h+12)}
+// Freie Bodenfläche des neuen Bildes: Abstand zu Schreibtisch und Musterinsel.
+const solids=[{x:0,y:0,w:455,h:405},{x:500,y:0,w:410,h:385},{x:1085,y:0,w:501,h:449},{x:0,y:546,w:450,h:335},{x:1054,y:552,w:532,h:333},{x:0,y:900,w:1586,h:92}];
+function isWalkable(x,y){if(x<463||x>1030||y<415||y>858)return false;return !solids.some(r=>x>r.x-10&&x<r.x+r.w+10&&y>r.y-9&&y<r.y+r.h+9)}
 function tryMove(dx,dy){const nx=progress.position.x+dx,ny=progress.position.y+dy;if(isWalkable(nx,ny)){progress.position.x=nx;progress.position.y=ny}else{if(isWalkable(nx,progress.position.y))progress.position.x=nx;if(isWalkable(progress.position.x,ny))progress.position.y=ny}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function screenToWorld(px,py){return{x:(px-view.offsetX)/view.scale,y:(py-view.offsetY)/view.scale}}
 function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);
- const scale=(device==='mobile'||w<560)?Math.max(w/930,h/690):Math.min(w/WIDTH,h/HEIGHT);
+ const overview=(device==='mobile'||w<560)&&!$('sceneIntro').classList.contains('dismissed');
+ const scale=overview?Math.min(w/WIDTH,h/HEIGHT):(device==='mobile'||w<560)?Math.max(w/930,h/690):Math.min(w/WIDTH,h/HEIGHT);
  let ox=(w-WIDTH*scale)/2,oy=(h-HEIGHT*scale)/2;
+ if(overview)oy=9; // Handy-Einstieg: alle Gesprächspersonen oberhalb der Startkarte sichtbar.
  if(scale*WIDTH>w+1)ox=Math.max(w-WIDTH*scale,Math.min(0,w/2-progress.position.x*scale));
  if(scale*HEIGHT>h+1)oy=Math.max(h-HEIGHT*scale,Math.min(0,h/2-progress.position.y*scale));
  view={scale,offsetX:ox,offsetY:oy};ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
  if(room.complete&&room.naturalWidth)ctx.drawImage(room,0,0,WIDTH,HEIGHT);else{ctx.fillStyle='#b9ac99';ctx.fillRect(0,0,WIDTH,HEIGHT)}
- for(const p of HOTSPOTS){const isPerson=p.kind==='person',near=dist(progress.position,p)<210,r=isPerson?30:23,pulse=1+Math.sin(frame/28+p.x)*.06;
- ctx.save();ctx.translate(p.x,p.y);ctx.shadowColor=isPerson?'#ffc5ff':'#76eaff';ctx.shadowBlur=isPerson?21:13;ctx.fillStyle=isPerson?'#523477ef':'#174e66ec';ctx.strokeStyle=isPerson?'#ffd3ff':'#93e7ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r*pulse,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.font=`${isPerson?27:23}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.icon,0,0);
- if(isPerson||near){ctx.font='800 16px system-ui';const lw=Math.min(260,ctx.measureText(p.label).width+24);ctx.fillStyle=isPerson?'#422856ec':'#10334dec';ctx.beginPath();ctx.roundRect(-lw/2,r+10,lw,28,9);ctx.fill();ctx.fillStyle='#fff9ed';ctx.fillText(p.label,0,r+25)}ctx.restore()}
+ for(const p of HOTSPOTS){
+  const near=dist(progress.position,p.approach)<200, r=27, pulse=1+Math.sin(frame/23+p.x)*.055;
+  ctx.save();
+  // Feine Verbindung zwischen Sprechblase und tatsächlichem Mitarbeiter auf dem Hintergrundbild.
+  ctx.strokeStyle='#fff0fc';ctx.lineWidth=3.5;ctx.shadowColor='#432664';ctx.shadowBlur=5;
+  ctx.beginPath();ctx.moveTo(p.x,p.y+r*.62);ctx.lineTo(p.face.x,p.face.y-16);ctx.stroke();ctx.shadowBlur=0;
+  ctx.translate(p.x,p.y);ctx.shadowColor='#a446db';ctx.shadowBlur=16;
+  ctx.fillStyle=near?'#7b33b6f5':'#4a257bfa';ctx.strokeStyle='#ffe2ff';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(0,0,r*pulse,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.font='25px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('💬',0,1);
+  ctx.font='800 16px system-ui';const lw=Math.min(275,ctx.measureText(p.name).width+29);
+  ctx.fillStyle='#45285cec';ctx.beginPath();ctx.roundRect(-lw/2,r+9,lw,29,9);ctx.fill();ctx.fillStyle='#fff9ff';ctx.fillText(p.name,0,r+25);
+  ctx.restore();
+ }
  if(walkTarget){ctx.strokeStyle='#fff5ab';ctx.lineWidth=3;ctx.beginPath();ctx.arc(walkTarget.x,walkTarget.y,15+Math.sin(frame/6)*3,0,Math.PI*2);ctx.stroke()}
  drawAvatar(progress.position.x,progress.position.y);
  for(const p of particles){ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.font='bold 26px system-ui';ctx.fillStyle='#ffe081';ctx.textAlign='center';ctx.fillText('✦',p.x,p.y);ctx.restore()}ctx.restore();
@@ -169,10 +177,20 @@ function loop(now){const dt=Math.min((now-last)/1000,.045);last=now;frame++;
  if(role==='student'&&now-lastCloudPosSave>15000&&dist(progress.position,previousCloudPos)>30){previousCloudPos={...progress.position};lastCloudPosSave=now;save()}
  draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function canvasPoint(ev){const r=canvas.getBoundingClientRect();return screenToWorld(ev.clientX-r.left,ev.clientY-r.top)}
-canvas.addEventListener('pointerdown',ev=>{if(dialogOpen)return;const loc=canvasPoint(ev),p=[...HOTSPOTS].sort((a,b)=>dist(loc,a)-dist(loc,b))[0];if(p&&dist(loc,p)<66){startStation(p.id,true);return}if(isWalkable(loc.x,loc.y))walkTarget=loc});
-function openHotspot(id){if(INTERVIEWS[id])showInterview(id);else showObjectScene(id)}
-function startStation(id,walk=false){const p=HOTSPOTS.find(p=>p.id===id);if(!p)return;$('sceneIntro').classList.add('dismissed');if(walk){queuedStation=id;walkTarget={x:Math.min(1010,Math.max(475,p.x)),y:Math.max(355,Math.min(842,p.y+8))};if(!isWalkable(walkTarget.x,walkTarget.y)){walkTarget={x:Math.min(1000,Math.max(480,p.x)),y:Math.max(370,Math.min(840,p.y+25))}}if(dist(progress.position,walkTarget)<30){queuedStation=null;walkTarget=null;openHotspot(id)}}else openHotspot(id)}
-function actionNear(){const p=[...HOTSPOTS].sort((a,b)=>dist(a,progress.position)-dist(b,progress.position))[0];if(p&&dist(p,progress.position)<195)openHotspot(p.id);else toast('Nähern Sie sich einer Person oder einem Gegenstand.')}
+canvas.addEventListener('pointerdown',ev=>{if(dialogOpen)return;
+ const loc=canvasPoint(ev);
+ const p=HOTSPOTS.find(x=>(loc.x>=x.hit.x&&loc.x<=x.hit.x+x.hit.w&&loc.y>=x.hit.y&&loc.y<=x.hit.y+x.hit.h)||dist(loc,x)<58);
+ if(p){startStation(p.id,true);return}
+ if(isWalkable(loc.x,loc.y))walkTarget=loc;
+});
+function openHotspot(id){if(INTERVIEWS[id])showInterview(id)}
+function startStation(id,walk=false){const p=HOTSPOTS.find(p=>p.id===id);if(!p)return;
+ $('sceneIntro').classList.add('dismissed');
+ if(walk){queuedStation=id;walkTarget={...p.approach};
+  if(dist(progress.position,walkTarget)<24){queuedStation=null;walkTarget=null;openHotspot(id)}
+ }else openHotspot(id);
+}
+function actionNear(){const p=[...HOTSPOTS].sort((a,b)=>dist(a.approach,progress.position)-dist(b.approach,progress.position))[0];if(p&&dist(p.approach,progress.position)<165)openHotspot(p.id);else toast('Gehen Sie zu einer Person oder wählen Sie sie in der Interviewliste aus.')}
 function keyboardDir(ev){return {'arrowup':'up','w':'up','arrowdown':'down','s':'down','arrowleft':'left','a':'left','arrowright':'right','d':'right'}[ev.key.toLowerCase()]||null}
 window.addEventListener('keydown',ev=>{if(dialogOpen){if(ev.key==='Escape'&&!dialogLock)closeDialog();return}const dir=keyboardDir(ev);if(dir){ev.preventDefault();movementHeld.add(dir)}if(ev.key.toLowerCase()==='e'){ev.preventDefault();actionNear()}});
 window.addEventListener('keyup',ev=>{const d=keyboardDir(ev);if(d)movementHeld.delete(d)});window.addEventListener('blur',()=>movementHeld.clear());
@@ -190,8 +208,8 @@ async function logout(){try{await api('/api/auth','POST',{action:'logout'})}catc
 function teacherLogin(){showDialog(`<span class="mission-badge">LEHRKRAFT · GESCHÜTZTER BEREICH</span><h2>Lehrerzugang</h2><p>Der Lehrercode wird ausschließlich in den Netlify-Umgebungsvariablen hinterlegt (<code>TEACHER_ACCESS_CODE</code>, mindestens 12 Zeichen).</p><form id="teacherForm" class="form-grid"><label class="field">Lehrercode<input name="code" type="password" required autocomplete="off"/></label><div id="teacherError" class="error-text"></div><button type="submit" class="primary-btn">Dashboard öffnen</button></form><div class="dialog-actions"><button class="secondary-btn" id="backStudent">Schüleranmeldung</button></div>`);$('backStudent').onclick=()=>authDialog('login');$('teacherForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin','POST',{action:'login',...Object.fromEntries(new FormData(e.target))});role='teacher';user=null;renderUI();teacherDashboard()}catch(err){$('teacherError').textContent=err.message}}}
 async function teacherDashboard(){showDialog('<h2>Lehrerdashboard</h2><p>Die Konten werden aus Netlify Blobs gelesen …</p>');let r;try{r=await api('/api/admin')}catch(e){showDialog(`<h2>Lehrerdashboard</h2><p class="error-text">${esc(e.message)}</p><button id="teacherAgain" class="primary-btn">Erneut anmelden</button>`);$('teacherAgain').onclick=teacherLogin;return}renderDashboard(r.users)}
 let adminUsers=[];
-function renderDashboard(users){adminUsers=users;const classes=[...new Set(users.map(u=>u.klasse))].sort((a,b)=>a.localeCompare(b,'de'));showDialog(`<span class="mission-badge">LEHRERBEREICH</span><h2>Fortschritt der Lernenden</h2><p>Sie sehen Nicknames, sechs eigenständige Mini-Missionen und Gesprächs-/Bonusspuren. Die Daten kommen aus Netlify Blobs.</p><div class="admin-tools"><span class="pill">${users.length} Nutzerkonten</span><select id="classFilter"><option value="">Alle Klassen</option>${classes.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')}</select><button id="resetAllBtn" class="danger-btn">Alle Fortschritte löschen</button></div><div class="admin-scroll"><table class="teacher-table"><thead><tr><th>Klasse</th><th>Nickname</th><th>Fortschritt</th><th>Zuletzt gespeichert</th><th>Aktionen</th></tr></thead><tbody id="adminRows"></tbody></table></div><div id="adminFeedback" class="feedback" style="display:none"></div><div class="dialog-actions"><button class="secondary-btn" id="refreshAdmin">Aktualisieren</button><button class="secondary-btn" id="logoutAdmin">Abmelden</button></div><p class="micro">Passwort zurücksetzen erzeugt ein einmalig angezeigtes neues Passwort. Teilen Sie es dem betreffenden Schüler vertraulich mit; dieser kann es im Profil ändern. Das Zurücksetzen meldet bestehende Schülersitzungen ab.</p>`);
- const filter=()=>{const f=$('classFilter').value;const current=adminUsers.filter(u=>!f||u.klasse===f);$('adminRows').innerHTML=current.length?current.map(u=>`<tr><td>${esc(u.klasse)}</td><td>${esc(u.nick)}</td><td>${u.completed.length}/6 Missionen<br>${u.clueCount||0} Spuren · ${u.xp} XP</td><td>${u.updatedAt?new Date(u.updatedAt).toLocaleString('de-DE'):'–'}</td><td><div class="teacher-actions"><button data-a="reset-user" data-k="${esc(u.key)}">Zurücksetzen</button><button data-a="reset-password" data-k="${esc(u.key)}">Passwort</button><button class="danger" data-a="delete-user" data-k="${esc(u.key)}">Entfernen</button></div></td></tr>`).join(''):'<tr><td colspan="5">Keine Nutzer in dieser Klasse</td></tr>';
+function renderDashboard(users){adminUsers=users;const classes=[...new Set(users.map(u=>u.klasse))].sort((a,b)=>a.localeCompare(b,'de'));showDialog(`<span class="mission-badge">LEHRERBEREICH</span><h2>Fortschritt der Lernenden</h2><p>Sie sehen Nicknames, sechs eigenständige Mini-Missionen und Gesprächsspuren. Die Daten kommen aus Netlify Blobs.</p><div class="admin-tools"><span class="pill">${users.length} Nutzerkonten</span><select id="classFilter"><option value="">Alle Klassen</option>${classes.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')}</select><button id="resetAllBtn" class="danger-btn">Alle Fortschritte löschen</button></div><div class="admin-scroll"><table class="teacher-table"><thead><tr><th>Klasse</th><th>Nickname</th><th>Fortschritt</th><th>Zuletzt gespeichert</th><th>Aktionen</th></tr></thead><tbody id="adminRows"></tbody></table></div><div id="adminFeedback" class="feedback" style="display:none"></div><div class="dialog-actions"><button class="secondary-btn" id="refreshAdmin">Aktualisieren</button><button class="secondary-btn" id="logoutAdmin">Abmelden</button></div><p class="micro">Passwort zurücksetzen erzeugt ein einmalig angezeigtes neues Passwort. Teilen Sie es dem betreffenden Schüler vertraulich mit; dieser kann es im Profil ändern. Das Zurücksetzen meldet bestehende Schülersitzungen ab.</p>`);
+ const filter=()=>{const f=$('classFilter').value;const current=adminUsers.filter(u=>!f||u.klasse===f);$('adminRows').innerHTML=current.length?current.map(u=>`<tr><td>${esc(u.klasse)}</td><td>${esc(u.nick)}</td><td>${u.completed.length}/6 Missionen<br>${u.askedCount||0} gestellte Fragen · ${u.xp} XP</td><td>${u.updatedAt?new Date(u.updatedAt).toLocaleString('de-DE'):'–'}</td><td><div class="teacher-actions"><button data-a="reset-user" data-k="${esc(u.key)}">Zurücksetzen</button><button data-a="reset-password" data-k="${esc(u.key)}">Passwort</button><button class="danger" data-a="delete-user" data-k="${esc(u.key)}">Entfernen</button></div></td></tr>`).join(''):'<tr><td colspan="5">Keine Nutzer in dieser Klasse</td></tr>';
  $('adminRows').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>adminAction(b.dataset.a,adminUsers.find(u=>u.key===b.dataset.k)))};$('classFilter').onchange=filter;filter();$('refreshAdmin').onclick=teacherDashboard;$('logoutAdmin').onclick=logout;$('resetAllBtn').onclick=async()=>{const confirm=window.prompt('ALLE eingeben, um sämtliche Lernfortschritte aller Klassen zu löschen (Nutzerkonten bleiben bestehen):');if(confirm!=='ALLE')return;try{const data=await api('/api/admin','POST',{action:'reset-all',confirm});window.alert(data.message);teacherDashboard()}catch(e){window.alert(e.message)}}}
 async function adminAction(action,u){if(!u)return;let payload={action,key:u.key};if(action==='delete-user'){const confirm=window.prompt(`Nickname „${u.nick}“ eingeben, um dieses Konto endgültig zu entfernen:`);if(confirm!==u.nick)return;payload.confirm=confirm}else if(action==='reset-user'){if(!window.confirm(`Fortschritt von ${u.nick} (${u.klasse}) wirklich zurücksetzen?`))return}else if(action==='reset-password'){if(!window.confirm(`Passwort für ${u.nick} (${u.klasse}) zurücksetzen?`))return}try{const result=await api('/api/admin','POST',payload);if(result.temporary)window.alert(`Einmalpasswort für ${u.nick}:\n\n${result.temporary}\n\nBitte jetzt vertraulich weitergeben. Es wird nicht nochmals angezeigt.`);else window.alert(result.message);teacherDashboard()}catch(err){window.alert(err.message)}}
 window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden){localStorage.setItem('cp-progress',JSON.stringify(cleanProgress(progress)));movementHeld.clear()}});
