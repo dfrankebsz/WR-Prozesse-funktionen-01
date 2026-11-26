@@ -37,3 +37,10 @@ body.mode-mobile .scene-wrap{height:min(62dvh,600px);min-height:350px;aspect-rat
 body.mode-mobile .scene-intro:not(.dismissed){bottom:20px;max-width:calc(100% - 22px)}
 /* Der optionale Skript-Hinweis darf niemals standardmäßig sichtbar sein. */
 .script-hint.hidden{display:none!important}
+
+/* V3: eigenständige Bereiche für Interviews, Mini-Missionen und Bonus-Suche. */
+.interview-panel{background:linear-gradient(155deg,#32274d,#20233f);border-color:#6e5898}.interview-link{border-color:#876aab!important}.interview-link small,.quest-btn .q-label small{display:block;color:#aab8e0;font-size:10px;font-weight:650;margin-bottom:3px}.interview-panel .progress-copy{color:#e9c5ff}.quest-panel{background:linear-gradient(155deg,#233353,#1f2749)}.game-legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.game-legend span{background:#242d4a;border:1px solid #49577b;border-radius:999px;padding:8px 11px;font-size:11px;color:#e8edff}.game-legend b{color:#fff}.hint-topic-buttons{display:grid;gap:7px}.script-guide-button{margin-top:12px;width:100%;background:#405785}.story-box.dialogue-story{color:#fff}.interview-panel .q-icon{color:#ffdcff}.interview-panel .q-label{display:flex;flex-direction:column;gap:2px}.quest-btn .q-label{line-height:1.35}.answers .answer{color:#1e3057}.answers .answer.selected{background:#e2ebff;border-color:#516dd8}
+@media (max-width:930px){.interview-panel{grid-row:span 1}.quest-panel{grid-row:span 1}}
+@media(max-width:600px){.game-legend{font-size:10px;gap:5px}.game-legend span{padding:7px 8px;font-size:10px}.interview-panel .quest-btn{min-height:44px}}
+
+@media (min-width:931px){.game-shell{position:sticky;top:10px;align-self:start}}

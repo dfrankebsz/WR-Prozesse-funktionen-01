@@ -1,103 +1,84 @@
-# CampusPrint · Einkaufs-Adventure V2
+# CampusPrint – Einkaufs-Adventure V3
 
-**Spielbarer Prototyp mit einem Raum – Einkauf** · 26.11.2026 · WR UE 1 / Gruppenpuzzle
+**Spielbarer Prototyp mit einem Raum: Einkauf.** Entwickelt für WR UE 1 und das Gruppenpuzzle; Stand: 26.11.2026.
 
-In diesem Lernspiel bewegen sich Lernende wie in einem einfachen Adventure durch ein illustrierbares Einkaufsbüro. Fachinformationen zu den Aufgaben, drei Berufen und drei Abteilungszielen werden überwiegend aus **Gesprächen, Dokumenten, Schreibtisch- und Pinnwanduntersuchungen sowie Entscheidungen** erschlossen. Die Schüler übertragen die Ergebnisse eigenständig in **Folie 6** der PowerPoint `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
+## Spielprinzip: drei klar getrennte Angebote
 
-**Wichtig:** Dieser Prototyp enthält **nur den Einkaufsraum**. Vertrieb, Personal, Buchhaltung und Produktion/Qualität werden erst nach einer gemeinsamen Erprobung ausgestaltet.
+### 1 · Interviews mit Mitarbeitenden – für das Skript
 
-## 1. Was ist gegenüber V1 neu?
+Die Lernenden befragen **Frau Kaya (Einkäuferin)**, **Herrn Roth (Einkaufsdisponent)**, **Frau Neumann (Sachbearbeiterin im Einkauf)** und optional **Jule (Qualitätssicherung)**. Je nach Person können sie folgende Fragen stellen:
 
-- **10 Interaktionspunkte**, darunter Mitarbeitende und untersuchbare Gegenstände; **6 Fachmissionen** für das Arbeitsblatt.
-- Verzweigte Gespräche mit **Frau Kaya (Einkäuferin)**, **Maja Roth (Einkaufsdisponentin)**, **Herrn Neumann (Sachbearbeiter Einkauf)** und **Jule (Qualitätssicherung)**.
-- Entscheidungen, etwa über Lieferantenauswahl, vertrauliche Dokumente, ungefragtes Öffnen oder Einsehen von Arbeitsunterlagen, Mengenrabatt und Liquidität.
-- Kleine Adventure-Rätselkette: **Schlüssel beim Materialregal → Erlaubnis für Schublade → Zugangskarte → PIN für fiktiven Übungs-PC → Berufszuordnung**.
-- Untersuchung von **Pinnwand, Arbeitsbrief, Budgetmappe und Nachhaltigkeitsecke**.
-- **Inventar** sammelt gefundene Spuren; dafür gibt es zusätzliche XP und Coins. Missionsabschluss schaltet weitere Belohnungen und Erfolge frei.
-- **Hinweis zum Skript** ist absichtlich zunächst **versteckt**: Erst ein Knopfdruck zeigt die fachlichen Formulierungen in ausfüllbarer Reihenfolge. So bleibt eigenständiges Erschließen das erste Angebot, Abschreiben bei Bedarf aber möglich.
-- Zielkonflikte sind in die Handlung eingebaut, insbesondere **Einkauf ↔ Produktion/Qualität** (Preis versus Qualität) und **Einkauf ↔ Buchhaltung** (Mengenrabatt versus Liquidität).
+- Was ist die Hauptaufgabe Ihrer Abteilung?
+- Was sind die Kernaufgaben?
+- Wie heißt Ihre Jobbezeichnung?
+- Welche Ziele verfolgt Ihre Abteilung?
 
-Das Öffnen privater Post bzw. die ungefragte Einsicht in Geräte wird **nicht** als erfolgreicher Spielweg belohnt; die Figuren erläutern Datenschutz und gegenseitige Rücksichtnahme. Der PIN gehört ausschließlich zu einem **fiktiven Demo-System** der Spielwelt, nicht zu echten Unternehmensdaten.
+**Nicht jede Person kann alles beantworten.** Die Hauptaufgabe erklärt Kaya. Die Kernaufgaben ergeben sich erst aus den Gesprächen mit Kaya, Roth und Neumann. Die Ziele werden ebenfalls an unterschiedlichen Stellen deutlich. Jule beschreibt ergänzend den Zielkonflikt zwischen niedrigen Einkaufskosten und Qualität. Die Antworten sind bewusst natürlich und kontextbezogen. Die Lernenden übertragen die Erkenntnisse **selbst** in ihre Lücken auf **Folie 6** von `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
-## 2. Entpackte Dateien zu GitHub hochladen
+Zu jedem Bereich ist eine freiwillige Hilfe verfügbar: **„Hinweis zum Skript“** zeigt erst nach einem weiteren Klick die **genaue Formulierung** aus dem Unterrichtsskript. Die Hilfe gibt es direkt nach passenden Interviewantworten und über die separate Skriptübersicht.
 
-1. Die ZIP-Datei lokal **entpacken**.
-2. Auf GitHub ein **neues Repository** erstellen oder – beim Upgrade – die bisherigen Projektdateien ersetzen. Im Repository-Hauptverzeichnis müssen `package.json`, `netlify.toml` und `README.md` liegen.
-3. GitHub: **Add file → Upload files** → **alle Dateien samt Ordnerstruktur** aus der ZIP hochladen → **Commit changes**.
-4. `dist` und `node_modules` sind absichtlich **nicht** in der ZIP: Netlify erstellt den Build selbst. Es sind weniger als 100 Repository-Dateien.
+### 2 · Sechs Mini-Missionen – Wissen anwenden
 
-## 3. Netlify verbinden / aktualisieren
+Die eigenständigen Mini-Missionen aus V1 sind zurück. Sie erscheinen in einem separaten Mission-Board und können ohne Gespräch, Schlüssel oder Rätsel direkt gestartet werden:
 
-1. In Netlify das GitHub-Repository über **Add new project → Import an existing project** verbinden. Wenn das Repository bereits verbunden ist, löst ein Commit eine neue Bereitstellung aus.
-2. Build-Konfiguration (bereits in `netlify.toml`):
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-   - **Functions directory:** `netlify/functions`
-   - **Node-Version:** 22
-3. Unter **Project configuration → Environment variables** für die Functions-Laufzeit setzen:
-
-   | Variable | Wert |
-   | --- | --- |
-   | `TEACHER_ACCESS_CODE` | Eigener geheim gehaltener Code mit **mindestens zwölf Zeichen** |
-
-4. Danach bereitstellen (**Deploy**). Der Code gehört **nie** in GitHub, `.env` oder Quelltext.
-
-**Nicht erforderlich:** Supabase, SQL-Editor oder eine allgemeine `AUTH`-Variable. Benutzer- und Spielfortschritte werden durch **Netlify Functions + Netlify Blobs** verwaltet. Der Gastmodus ist auch ohne Cloud-Funktionen spielbar.
-
-Beim Aktualisieren einer bestehenden V1-Site werden dieselben Netlify-Blobs-Stores weiterverwendet. Vorhandene Nutzer und bereits abgeschlossene Missionen bleiben grundsätzlich erhalten; neue Fundstücke starten leer. Für einen frischen Test kann die Lehrkraft den Fortschritt zurücksetzen.
-
-## 4. Schüler und Lehrkräfte
-
-### Lernende
-- **Vor dem Start:** Handy oder PC/Tablet auswählen; die Darstellung wird entsprechend angepasst. Wechsel über „Hilfe“.
-- **Steuerung:** WASD/Pfeiltasten, Klick/Tippen auf Stationen und Boden, Taste **E** bzw. **AKTION**. Auf dem Handy: eingeblendetes Steuerkreuz.
-- **Spielweg:** sechs Fachmissionen, vier weitere Orte mit Spuren, verzweigte Gespräche, drei Rätselarten.
-- **Abschreiben als Hilfestufe:** Pro Station „**Hinweis zum Skript – genaue Formulierung anzeigen**“ anklicken. Das PowerPoint-Arbeitsblatt wird **nicht automatisch ausgefüllt**.
-- **Speicherung:** Gastmodus im Browser; Schülerkonto mit Klasse, Nickname und Passwort ab acht Zeichen ermöglicht Fortsetzung auf verschiedenen Geräten. Zur Sicherheit wird der lokale Spielstand bei der Abmeldung vom Schülerkonto gelöscht.
-
-### Lehrkräfte
-- **Profil → Lehrerzugang** mit dem in Netlify hinterlegten Code.
-- Klasse, Nickname, Zahl abgeschlossener Fachmissionen, gefundene Spuren, XP und letzte Speicherung einsehen.
-- Fortschritt einzeln oder für alle Nutzer zurücksetzen; Nutzerkonten entfernen; Schülerpasswörter neu setzen. Neue Passwörter werden nur einmal angezeigt.
-- Passwort- und Sitzungsschutz: HTTP-only-Cookies, scrypt-gehashte Passwörter, einfache serverseitige Anmelderatenbegrenzung und Versionskennung für Progress-Resets.
-
-## 5. Fachlicher Bezug zum hochgeladenen Skript
-
-| Spielstation | Auszufüllender Bereich auf Folie 6 | Erschließungsform |
+| Nr. | Mini-Mission | Mechanik |
 | --- | --- | --- |
-| Materialregal | Hauptaufgabe | Bestandsliste lesen, Materialien und Dienstleistungen erschließen |
-| Planungstafel | Drei Kernaufgaben | Gespräch mit Einkaufsdisponentin, Reihenfolge-Rätsel |
-| Lieferantengespräch | Auswahl von Lieferanten / nichtwirtschaftliche Ziele | Gespräch und Entscheidung zu Qualität und Fairness |
-| Bestell-PC | Drei typische Berufe | Mitarbeitergespräch, Schlüssel, Zugangskarte, PIN, Zuordnung |
-| Budgetmappe | Zwei wirtschaftliche Ziele | Risikoabwägung zu Kosten, Versorgung und Liquidität |
-| Nachhaltigkeitsecke | Soziale / ökologische Ziele | Hinweise lesen, Nachweise bewerten, Entscheidung treffen |
+| 1 | Was gehört zum Einkauf? | Mehrfachauswahl |
+| 2 | Ein Auftrag muss geplant werden | Schritte ordnen |
+| 3 | Die Lieferantenentscheidung | Entscheidung / Einzelauswahl |
+| 4 | Wer macht welchen Job? | Zuordnen |
+| 5 | Rabatt oder Lieferfähigkeit? | Entscheidung / Einzelauswahl |
+| 6 | Verantwortung beim Einkauf | Mehrfachauswahl |
 
-**Abgleichhinweis:** In der bereitgestellten **Lösungsversion** `WR-Betriebliche Grundfunktionen_Skript.pptx` sind auf **Folie 6 (Einkauf)** und **Folie 7 (Vertrieb)** die Texte zur **Hauptaufgabe vertauscht**. Im Spiel steht die fachlich richtige Einkaufshauptaufgabe. Dies sollte vor dem Unterricht in der Lehrkraft-PowerPoint korrigiert werden.
+Pro erstmalig richtig gelöster Mission **75 XP und 12 Coins**. Wiederholen ist möglich, bringt aber keine zusätzlichen Punkte. Die Aufgaben sind von den Interviews und Bonusrätseln vollständig **unabhängig**.
 
-Bei Lernenden, die eine Station nicht selbstständig lösen, soll der **Hinweis-Knopf** helfen. Die Stationen und Gespräche können anschließend für das Experten-Gruppenpuzzle kurz zusammengefasst werden.
+### 3 · Gegenstände und Point-and-Click-Boni – freiwillig
 
-## 6. Testpfad und Technik
+Materialregal, Planungstafel, Pinnwand, verschlossene Lernschublade, freigegebener Demo-PC, Briefumschläge, Budgetnotiz und Nachhaltigkeitsecke können erkundet werden. Die Rätselkette lautet:
 
-In `docs/Lehrkraft_Testpfad.md` steht ein kompakter Testablauf einschließlich Rätsellösung und aller sechs Stationen. Die wichtigsten Inhalte stehen in `public/adventure-data.js` (Fachinformationen) und `public/story.js` (Gespräche und Entscheidungen), die Spiellogik in `public/app.js`.
+**Stoffmuster untersuchen → Schlüssel finden → Lernschublade öffnen → PIN 7392 auf Zugangskarte finden → Demo-PC öffnen.**
 
-```bash
+Ein vertraulicher Personalbrief wird nicht für das Spiel geöffnet. Stattdessen ist ein ausdrücklich für Lernende bestimmter Musterbrief zugänglich. Budget- und Nachhaltigkeitsnotizen bieten Entscheidungen und verdeckte Zielkonflikte. **Keine Bonusaktivität sperrt notwendige Skriptinformationen oder die Mini-Missionen.**
+
+### Spielwelt und Bedienung
+
+- Begehbarer Einkaufsraum mit einer Spielfigur, Interviews (violette Symbole) und Bonusgegenständen (blaue Symbole).
+- Erste Frage: **Handy** oder **PC/Tablet**. Umstellen später in der Hilfe möglich.
+- Bewegung über **WASD/Pfeiltasten**, Klick/Touch auf Boden oder Gegenstände, Taste **E** und auf Handys per Steuerkreuz.
+- XP, Coins, Avatar-Outfits, Level, Erfolge und Inventar; Notiz-Checkliste zur selbstständigen Kontrolle.
+- Nur der **Einkaufsraum** ist implementiert. Die anderen vier Unternehmensabteilungen folgen erst nach Prüfung des Prototyps.
+
+## GitHub und Netlify
+
+1. ZIP **entpacken** und Inhalt **mit Ordnerstruktur** in ein GitHub-Repository hochladen. Im Repository müssen `package.json` und `netlify.toml` auf oberster Ebene liegen. `dist` und `node_modules` wurden bewusst nicht ins ZIP gepackt.
+2. In Netlify das GitHub-Repository importieren (oder bei bestehender Site das aktualisierte Repository bereitstellen). `netlify.toml` setzt Build und Functions-Pfad automatisch.
+3. Unter den Netlify-Umgebungsvariablen `TEACHER_ACCESS_CODE` als geheimen Wert von **mindestens zwölf Zeichen** anlegen. Nicht ins GitHub-Repository eintragen.
+4. Bereitstellung ausführen. Für lokale statische Tests `npm run build`; für lokale Function-Tests `netlify dev` nutzen.
+
+**Keine Supabase-Datenbank, kein SQL-Editor und keine allgemeine AUTH-Variable erforderlich.** Die Speicherung erfolgt mit **Netlify Functions und Netlify Blobs**.
+
+### Benutzer und Fortschritt
+
+- **Gastmodus** ohne Login mit lokalem Speicher im Browser.
+- **Schülerzugang** mit Klasse, Nickname und Passwort (mindestens acht Zeichen). Angemeldete Lernende können von verschiedenen Geräten weiterspielen; Änderungen werden serverseitig gespeichert.
+- **Lehrerzugang** über `TEACHER_ACCESS_CODE`. Pro Klasse können Fortschritte eingesehen, einzelne oder alle Fortschritte zurückgesetzt, Passwörter neu vergeben und Nutzerkonten gelöscht werden.
+- Sicherheitsmechanismen aus V2 bleiben erhalten: scrypt-Passworthashes, HTTP-only-Sitzungscookies, serverseitige Login-Ratenbegrenzung. Keine Schüler-Klarnamen verlangen.
+- **Bei der Umstellung von V2 auf V3** sind die Fachmissionen jetzt *andere* eigenständige Aufgaben. Bereits in V2 als abgeschlossen markierte gleichnamige Missionen können technisch weiter als abgeschlossen erscheinen; **vor einer neuen Unterrichtserprobung den Fortschritt im Lehrerzugang zurücksetzen**.
+
+## Fachlicher Abgleich
+
+Grundlage ist `WR-Betriebliche Grundfunktionen_Skript.pptx`, Folie 6 (Einkauf), und das dazugehörige Arbeitsblatt. In der Lehrkraft-PowerPoint sind die Hauptaufgaben der Folien **6 (Einkauf)** und **7 (Vertrieb)** gegeneinander vertauscht. Im Adventure ist die **fachlich richtige** Hauptaufgabe hinterlegt.
+
+Zielkonflikte werden angedeutet: **Einkauf ↔ Produktion/Qualität** (Preis/Qualität), **Einkauf ↔ Buchhaltung** (Rabatt/Liquidität), **Einkauf ↔ Vertrieb** (Preis/Liefertermin). Der Schwerpunkt der Interviews bleibt jedoch *Abteilungswissen*, nicht die Lösung dieser Konflikte.
+
+## Tests
+
+```sh
 npm install
 npm run build
 npm test
 ```
 
-Für lokale Tests der Functions kann die Netlify CLI mit **`netlify dev`** verwendet werden. Eine rein lokale HTML-Datei kann zwar den Gastmodus demonstrieren, **nicht** aber zuverlässig die Netlify-Blobs-Speicherung. Letztere ist erst in einer Netlify-Umgebung bzw. passend konfigurierten Netlify-Dev-Umgebung verfügbar.
+Das Spiel kann ohne Netlify-Backend als Gast in einem lokalen Webserver getestet werden. Die echten Netlify-Blobs-Datenbankfunktionen müssen nach dem Deployment geprüft werden; Tests mit simuliertem Backend beweisen kein produktives Netlify-Deployment. Vor schulweitem Einsatz Datenschutz, Auftragsverarbeitung, Aufbewahrungs-/Löschfristen und die Regelungen der Schule prüfen: Auch Klasse + Nickname + Fortschritt können personenbezogene Daten sein.
 
-**Interne Prüfungen der V2:** Statischer Build, 5 Inhalts-/Konfigurationstests, alle sechs Fachmissionen durchgespielt, PIN- und Schubladenrätsel sowie der Umgang mit privater Post in Chromium in Desktop- und Handy-Größe. Funktionen für Schülerkonten, Cloud-Fortschritt, Lehrerzugang, Rücksetzungen und Passwortwechsel wurden mit einem **simulierten Netlify-Blobs-Datenspeicher** getestet. **Nicht verifiziert** ist ein tatsächliches Deployment auf einer Netlify-Domain oder ein Gerätetest auf iOS/Safari; dies muss nach Veröffentlichung erfolgen.
-
-## 7. Sicherheit und Datenschutz
-
-- Für die Erprobung nur **Nicknames** verwenden, möglichst keine Klarnamen.
-- Für den schulischen Einsatz die geltenden Datenschutzregelungen, nötige Vereinbarungen mit externen Dienstleistern, Datenschutzinformationen, Speicherung, Löschfristen und Datenstandorte prüfen. Nicknames in Verbindung mit Klassen und Lernfortschritt können **personenbezogene Daten** sein.
-- Die Zugangskette im Spiel enthält **ausschließlich erfundene Zugangsdaten**. Sie ist kein Ratgeber zum Zugriff auf fremde Systeme.
-- Lehrercode sicher verwahren. Für einen großflächigen öffentlichen Betrieb sind ergänzende Sicherheitsprüfungen sinnvoll.
-- Spielpunkte dienen der Motivation, nicht der Leistungsbewertung.
-
-**Grafik:** Die illustrierte Einkaufsraum-Szene wurde eigens für diesen Prototyp generiert und als WebP beigelegt. Weitere externe Bildrechte sind für diese Spielszene nicht erforderlich.
-
-*Unterrichtsfachliche Verantwortung und Freigabe durch die Lehrkraft. KI-gestützte Implementierung mit GPT-6, 26.11.2026.*
+Die Raumgrafik wurde für den Prototyp eigens generiert. KI-gestützte Implementierung GPT-6, 26.11.2026. **Fachliche Freigabe durch die Lehrkraft.**
