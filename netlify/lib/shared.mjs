@@ -2,7 +2,8 @@ import { randomBytes, scrypt as rawScrypt, createHash, timingSafeEqual } from 'n
 import { promisify } from 'node:util';
 import { getStore } from '@netlify/blobs';
 const scrypt=promisify(rawScrypt);
-export const MISSIONS=['regal','plan','gespraech','terminal','budget','umwelt'];
+import {ALL_MISSION_IDS,ALL_CHECK_IDS,ALL_CLUES,ROOM_ORDER} from '../../public/rooms-data.js';
+export const MISSIONS=ALL_MISSION_IDS;
 export const USER_STORE='campusprint-v1-users';
 export const PROGRESS_STORE='campusprint-v1-progress';
 export const SESSION_STORE='campusprint-v1-sessions';
@@ -55,15 +56,15 @@ export function equalSecret(a,b){
  const bb=createHash('sha256').update(String(b)).digest();
  return timingSafeEqual(aa,bb);
 }
-export const CLUES=["talk-kaya", "talk-roth", "talk-neumann", "talk-jule", "script-main", "script-taskbedarf", "script-taskanbieter", "script-taskbestellung", "script-job-kaya", "script-job-roth", "script-job-neumann", "script-goal-cost", "script-goal-supply", "script-goal-fair", "quality"];
+export const CLUES=[...new Set(['talk-kaya','talk-roth','talk-neumann','talk-jule','script-main','script-taskbedarf','script-taskanbieter','script-taskbestellung','script-job-kaya','script-job-roth','script-job-neumann','script-goal-cost','script-goal-supply','script-goal-fair','quality',...Object.keys(ALL_CLUES)])];
 export function cleanProgress(raw={}){
  const completed=Array.isArray(raw.completed)?[...new Set(raw.completed.filter(x=>MISSIONS.includes(x)))]:[];
- const checked=Array.isArray(raw.checked)?[...new Set(raw.checked.filter(x=>['haupt','aufgaben','jobs','oekonomisch','nachhaltig'].includes(x)))]:[];
+ const checked=Array.isArray(raw.checked)?[...new Set(raw.checked.filter(x=>ALL_CHECK_IDS.includes(x)))]:[];
  const clues=Array.isArray(raw.clues)?[...new Set(raw.clues.filter(x=>CLUES.includes(x)))]:[];
- const choices=Object.fromEntries(Object.entries(raw.choices&&typeof raw.choices==='object'&&!Array.isArray(raw.choices)?raw.choices:{}).filter(([k,v])=>/^[a-z-]{1,28}$/.test(k)&&typeof v==='string'&&/^[a-z-]{1,28}$/.test(v)).slice(0,30));
+ const choices=Object.fromEntries(Object.entries(raw.choices&&typeof raw.choices==='object'&&!Array.isArray(raw.choices)?raw.choices:{}).filter(([k,v])=>/^[a-z-]{1,28}$/.test(k)&&typeof v==='string'&&/^[a-z-]{1,28}$/.test(v)).slice(0,135));
  const outfit=['classic','mint','sunset','violet'].includes(raw.outfit)?raw.outfit:'classic';
  const x=Number(raw.position?.x),y=Number(raw.position?.y);
- return {completed,checked,clues,choices,outfit,epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):775,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):765},xp:completed.length*75+clues.length*9,coins:completed.length*12+clues.length*2};
+ return {completed,checked,clues,choices,outfit,room:ROOM_ORDER.includes(raw.room)?raw.room:'einkauf',homeRoom:ROOM_ORDER.includes(raw.homeRoom)?raw.homeRoom:'einkauf',epoch:typeof raw.epoch==='string'?raw.epoch.slice(0,100):'',position:{x:Number.isFinite(x)?Math.max(460,Math.min(1020,x)):775,y:Number.isFinite(y)?Math.max(355,Math.min(842,y)):765},xp:completed.length*75+clues.length*9,coins:completed.length*12+clues.length*2};
 }
 export const emptyProgress=()=>cleanProgress({});
 export const getCookie=(req,name)=>{const value=(req.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='));return value?decodeURIComponent(value.slice(name.length+1)):null};

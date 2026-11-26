@@ -1,72 +1,75 @@
-# CampusPrint – Einkaufs-Adventure V4 (Interviews & Mini-Missionen)
+# CampusPrint – Unternehmensabteilungen-Adventure (V5)
 
-**Lehrkräfte-Prototyp mit einem Raum: Einkauf.** Entwickelt für das WR-Gruppenpuzzle mit dem Lückenskript `WR-Betriebliche Grundfunktionen_Ablatt.pptx`, Folie 6. Stand: 26.11.2026.
+**GitHub-/Netlify-Projekt mit fünf spielbaren Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
-## Spielprinzip
+## Spielinhalt
 
-### 1 · Mitarbeitende interviewen und Skript ausfüllen
+| Raum | Skriptfolie | Interviews | Untersuchbare Dokumente | Mini-Missionen |
+|---|---:|---:|---:|---:|
+| Einkauf | 6 | 4 Personen | Lieferantenübersicht, Bestandskarte | 6 |
+| Vertrieb | 7 | 4 Personen | Kundenanfrage, Reklamationsnotiz | 6 |
+| Personal | 8 | 4 Personen | Teamübersicht, Weiterbildungsplan | 6 |
+| Buchhaltung | 9 | 4 Personen | Rechnungsmappe, Liquiditätsübersicht | 6 |
+| Produktion und Qualitätsmanagement | 10 | 4 Personen | Maschinenbelegungsplan, Prüfprotokoll | 6 |
 
-Im **neu illustrierten Einkaufsbüro sind alle vier Gesprächspartner tatsächlich sichtbar**. Ein Klick auf eine Person oder deren Sprechblase startet das Interview. Die Seitenleiste bietet denselben Zugriff. Die Lernenden wählen aus vier Fragen:
+**Ablauf:** Erst Gerätemodus (Handy / PC/Tablet) und zugewiesene Expertenabteilung auswählen. In dieser Abteilung mit Beschäftigten sprechen und die vier möglichen Fragen gezielt stellen: Hauptaufgabe, Kernaufgaben, Beruf, Ziele. Die Antworten sind auf unterschiedliche Personen verteilt. Bereits gestellte Fragen werden **violett mit Häkchen** markiert. Daneben können **genau zwei Dokumente pro Raum** für vertiefende Informationen untersucht werden. Die **sechs eigenständigen Mini-Missionen pro Raum** prüfen das Wissen unabhängig von den Interviews. Die freiwillige Skripthilfe blendet auf Knopfdruck die exakten Fachformulierungen ein.
 
-- Was ist die Hauptaufgabe Ihrer Abteilung?
-- Was sind die Kernaufgaben?
-- Wie heißt Ihre Jobbezeichnung?
-- Welche Ziele verfolgt Ihre Abteilung?
+Vorzeitiger Raumwechsel ist trotz noch unvollständiger Expertenarbeit möglich (nur eine Warnung). Der Fortschritt wird pro Abteilung geführt und im Lehrerbereich pro Raum angezeigt. XP, Coins, Level und Outfit-Auswahl gelten übergreifend für alle fünf Räume.
 
-**Bereits gestellte Fragen werden violett markiert**, mit einem Häkchen und der Kennzeichnung „gefragt“. Der Status ist bei Anmeldung geräteübergreifend gespeichert; im Gastmodus im lokalen Browser.
+Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **CampusPrint**. Konflikte zwischen Einkauf/Produktion, Vertrieb/Produktion, Personal/Produktion, Einkauf/Buchhaltung sowie Buchhaltung/Vertrieb werden im Kontext angebahnt.
 
-Frau Kaya erklärt übergreifende Beschaffung und Lieferantenauswahl; Herr Roth Bedarf, Mengen und Versorgung; Frau Neumann Bestellungen, Lieferungen und Dokumentation; Herr Brandt von der Qualitätssicherung schildert Zielkonflikte. Nicht alle Personen können alle Fragen beantworten. Die Schülerinnen und Schüler erschließen damit Hauptaufgabe, drei Kernaufgaben, drei Jobs, zwei wirtschaftliche Ziele und ökologische/soziale Ziele. Die Antworten sind erzählerisch. Bei Bedarf zeigt **„Hinweis zum Skript“** die genaue Formulierung aus dem Unterrichtsskript, erst nach einem zusätzlichen Klick.
+**Fachliche Prüfung:** In der bereitgestellten Lösungs-PowerPoint sind auf den Folien 6 und 7 die Texte zu den **Hauptaufgaben von Einkauf und Vertrieb vertauscht**. Im Lernspiel wurden diese fachlich korrekt zugeordnet. Die Klassenunterlagen sollten vor Unterrichtseinsatz entsprechend korrigiert werden. Produktion und Qualitätsmanagement sind hier aus didaktischen Gründen zu einer Expertengruppe zusammengefasst; organisatorisch kann das Qualitätsmanagement abteilungsübergreifend sein.
 
-### 2 · Sechs Mini-Missionen
+## In GitHub hochladen und mit Netlify bereitstellen
 
-Alle sechs bewährten Aufgaben bleiben als zweiter, eigenständiger Lernweg bestehen:
+1. ZIP entpacken und die **enthaltenen Projektdateien direkt ins Stammverzeichnis** eines GitHub-Repositories hochladen. **Nicht die ZIP-Datei als eine einzige Datei** hochladen. Der Ordner `dist/` und lokale `node_modules/` sind bewusst nicht enthalten.
+2. In Netlify **Add new project → Import an existing project → GitHub** wählen und das Repository verbinden.
+3. Build-Vorgaben sind in `netlify.toml` eingerichtet: `npm run build`, Veröffentlichungsordner `dist`, Netlify Functions aus `netlify/functions`.
+4. In Netlify unter **Project configuration → Environment variables** die Variable `TEACHER_ACCESS_CODE` als geheimen Wert von **mindestens 12 Zeichen** setzen. Den Code nicht in GitHub schreiben.
+5. Neu deployen. Erst danach Schülerregistrierungen und Lehrerdashboard auf der echten Netlify-Seite testen.
 
-| Mini-Mission | Mechanik |
-| --- | --- |
-| Was gehört zum Einkauf? | Mehrfachauswahl |
-| Ein Auftrag muss geplant werden | Reihenfolge |
-| Die Lieferantenentscheidung | Einzelauswahl |
-| Wer macht welchen Job? | Zuordnung |
-| Rabatt oder Lieferfähigkeit? | Einzelauswahl |
-| Verantwortung beim Einkauf | Mehrfachauswahl |
+**Kein Supabase, kein SQL-Editor, kein allgemeiner AUTH-Schlüssel.** Die serverseitige Speicherung nutzt `@netlify/blobs` innerhalb der Netlify Functions. Anmeldedaten und Sitzungen liegen serverseitig in Blobs; Passwörter werden mit `scrypt` und individuellen Salts geprüft. Sitzungen verwenden HttpOnly-Cookies. Der Lehrercode wird nur als Netlify-Umgebungsvariable benötigt.
 
-Erstmaliger Abschluss: 75 XP und 12 Coins, erneutes Üben jederzeit möglich.
+## Rollen und Fortschritt
 
-**Es gibt keinerlei interaktive Gegenstände, Schubladen, Briefe, Bildschirme, Schlüssel oder Bonusgegenstände.** Die Raumgrafik zeigt zur realistischen Atmosphäre Möbel, Muster und Computer, diese sind aber nicht anklickbar. Interaktiv sind nur vier Personen und die sechs Mini-Missionen im Aufgabenboard.
+- **Gast:** Lokaler Fortschritt nur in diesem Browser, keine geräteübergreifende Speicherung.
+- **Schülerkonto:** Klasse + Nickname + Passwort (mindestens acht Zeichen). Fortsetzen auf anderen Geräten ist nach Anmeldung möglich.
+- **Lehrerzugang:** Über Profil → Lehrerzugang, mit dem Netlify-Code. Überblick je Klasse und Nutzer mit Fortschritt pro Raum; Fortschritt eines Nutzers oder aller Nutzer zurücksetzen, Konto entfernen, neues einmalig angezeigtes Passwort vergeben.
+- Beim Wechsel von Gast zu neuem Schülerkonto bleiben Fortschritt, Interviews, bearbeitete Missionen und Auswahl der Expertenabteilung erhalten.
+- Eine Lehrkraft sollte vor einer Kursdurchführung Testkonten und Testfortschritte zurücksetzen.
 
-## Bedienung
+**Datenschutz-Hinweis:** Ausschließlich pseudonyme Nicknames verwenden, keine Klarnamen oder sensiblen personenbezogenen Angaben in Nicknames/Passwörtern. Vor realem Schuleinsatz müssen die organisatorischen Datenschutz- und Nutzungsanforderungen geklärt sein. Das Projekt ist ein Unterrichtsprototyp, kein geprüftes Schulverwaltungssystem.
 
-- Startauswahl **Handy** oder **PC/Tablet**.
-- Bewegung über **WASD/Pfeiltasten**, Mausklick auf Boden, oder **Touch-Steuerkreuz**. Mit **E** bzw. AKTION eine Person in Reichweite ansprechen.
-- Person direkt im Bild, Sprechblase oder Eintrag in der Interviewliste anwählen. Beim Auswählen bewegt sich die Figur zu einem erreichbaren Gesprächspunkt.
-- XP, Coins, Level, Erfolge und Avatar-Outfits als spielerische Motivation.
-- Gastmodus ohne Konto; Schülerkonten mit Klasse, Nickname und Passwort für synchronisierten Fortschritt.
+## Steuerung
 
-## Github-Upload & Netlify
+- PC/Mac: Pfeiltasten oder WASD, **E** für nahe Stationen, Klick auf Person/Dokument zum Hinlaufen; alle Gespräche und Missionen auch direkt über die Seitenleiste erreichbar.
+- Android/iOS: Geräteauswahl „Handy“, sichtbares Touch-Steuerkreuz, Aktionstaste und klickbare Hotspots. Die Seitenleiste liegt unter dem Raum, Raumwechsel horizontal scrollbar.
+- Über „? Hilfe“ kann die Darstellung jederzeit geändert werden.
 
-1. ZIP **entpacken** und Inhalt ins GitHub-Repository hochladen, wobei `package.json` und `netlify.toml` im Repo-Stammverzeichnis liegen. Das generierte `dist/` und `node_modules/` gehören nicht ins Repository.
-2. In Netlify das GitHub-Repository importieren oder die bestehende Site damit aktualisieren. Die `netlify.toml` enthält die Build-, Publish- und Functions-Pfade.
-3. Unter Netlify-Umgebungsvariablen `TEACHER_ACCESS_CODE` als geheimen Wert von **mindestens 12 Zeichen** festlegen. Nicht im Repo speichern.
-4. Netlify deployen und Schülerlogin/Lehrerübersicht in der tatsächlichen Umgebung prüfen.
+## Technische Tests
 
-Keine Supabase-Datenbank, kein SQL-Editor und keine allgemeine AUTH-Variable: Die Serverfunktionen verwenden **Netlify Functions und Netlify Blobs**.
+- `npm run build` – kopiert `public/` in `dist/`.
+- `npm test` – prüft fünf Räume, 20 Personen, zehn Dokumente, 30 Missionen sowie die akzeptierten Spielstände und Netlify-Konfiguration.
+- Spielablauf in Chromium auf Desktop- und Handy-Bildschirmgröße durchgetestet, inklusive Raumwechsel, Fragenmarkierung und untersuchbaren Dokumenten.
+- Registrierung, Anmeldung, Netlify-Blobs-Fortschritt und Lehreraktionen in simuliertem Backend geprüft. **Ein produktiver Netlify-Test sowie ein Test auf realen Apple-/Android-Geräten stehen noch aus.**
 
-**Lehrkraftfunktionen:** Klassenübersicht, gestellte Fragen, Missionen und XP, Fortschritte löschen, Schülerkonten entfernen, Passwörter zurücksetzen. Im Browser wird ausschließlich Nickname und Klasse verlangt, keine Klarnamen. Prüfen Sie vor schulinternem Einsatz den Datenschutz und die Schulvorgaben (auch pseudonyme Nutzungsdaten können personenbezogen sein).
+## Projektstruktur
 
-## Fachlicher Abgleich
-
-Basis: `WR-Betriebliche Grundfunktionen_Skript.pptx` Folie 6 und das korrespondierende Arbeitsblatt. Die Hauptaufgaben von Einkauf und Vertrieb sind in der Lösungspowerpoint auf den Folien 6 und 7 gegeneinander vertauscht. Hier wird die fachlich korrekte Einkaufsaufgabe verwendet.
-
-Zielkonflikte zwischen Einkauf und Produktion/Qualität (Preis / Qualität), Einkauf und Vertrieb (Termintreue) und Einkauf und Buchhaltung (Kapitalbindung) klingen in Interviews und Missionen an.
-
-## Projekt prüfen
-
-```sh
-npm install
-npm run build
-npm test
+```text
+public/
+  index.html                Browseroberfläche
+  app.js                    Spiellogik, Interviews, Navigation, Benutzerbereich
+  rooms-data.js             Alle fünf Räume, Gespräche, Missionsaufgaben, Hinweise
+  adventure-data.js         Bestehende Einkauf-Missionen und Kleidung
+  interviews.js             Bestehende Einkauf-Interviews
+  mission-data.js           Einkaufsberufe für Zuordnungsaufgabe
+  styles.css                Responsives Styling
+  assets/                   Raumbilder und Icon
+netlify/functions/          Auth, Fortschritt, Lehrerbereich
+netlify/lib/shared.mjs      Validierung, Netlify Blobs, Sicherheit
+scripts/build.mjs          Netlify-Build
+netlify.toml                Deploy-Konfiguration
+docs/Lehrkraft_Testpfad.md  Vorgehensweise für Inhaltsabnahme
 ```
 
-Für einen wirklichen Cloud-End-to-End-Test müssen Netlify Functions und Blobs nach Deployment überprüft werden. Lokale Simulationen ersetzen keinen Test auf Netlify oder mit einem echten iPhone/Safari.
-
-KI-Unterstützung: GPT-6, 26.11.2026. **Fachliche Freigabe und Einsatzverantwortung: Lehrkraft.**
+**Redaktion und fachliche Abnahme:** Die Inhalte wurden aus den bereitgestellten CampusPrint/WR-Skriptfolien und der zuvor abgestimmten Abteilungsauswahl übernommen bzw. für Spielhandlungen didaktisch erweitert. Vor dem Unterricht mit den Lernenden prüfen. Entwicklung mit Unterstützung durch GPT-6, 26.11.2026.
