@@ -1,6 +1,7 @@
 import {STATIONS as EinkaufMissions, PEOPLE as EinkaufPeople, SCRIPT_HINTS as EinkaufHints, CATEGORIES as EinkaufCats} from './adventure-data.js';
 import {INTERVIEWS as EinkaufInterviews, QUESTIONS} from './interviews.js';
 import {JOB_ROLES as EinkaufJobs, JOB_TASKS as EinkaufJobTasks} from './mission-data.js';
+import {WORKPLACE_PROBLEMS} from './workplace-problems.js';
 export {QUESTIONS};
 
 /** V8: Koordinaten beziehen sich exakt auf die fünf neuen Fotoraumgrafiken (1672 × 941).
@@ -432,6 +433,14 @@ export const ROOMS={
  objects:[object('produktion','plan','Produktionsplanung',225,236,'Die Produktionsplanung zeigt Aufträge, Stückzahlen, Fertigstellungstermine und Bearbeitungsstände. Material, Maschine und Personal müssen so eingeplant werden, dass Qualitätsprüfung und Liefertermin zusammenpassen.','Zusatzinformation: Produktionsabläufe und Materialeinsatz planen ist eine zentrale Kernaufgabe der Abteilung.'),object('produktion','pruefung','Prüfprotokoll',1530,550,'Das Prüfprotokoll dokumentiert kontrollierte Stückzahlen und Qualitätsmerkmale wie Druckbild, Farbtreue, Positionierung und Verarbeitung. Erkannte Fehler müssen vor einer Freigabe geklärt werden.','Zusatzinformation: Qualität prüfen und Fehler auswerten gehört zum Qualitätsmanagement.')]
  }
 };
+/** Zusätzliche Interviewfrage in allen fünf Räumen; Hinweise bleiben bewusst implizit. */
+for(const r of Object.values(ROOMS)){
+ for(const [personId,interview] of Object.entries(r.interviews)){
+  const item=WORKPLACE_PROBLEMS[personId];
+  if(!item || typeof item.text!=='string') throw Error('Fehlender Arbeitsalltagsdialog für '+personId);
+  interview.answers.problems={text:item.text};
+ }
+}
 export const ROOM_ORDER=['einkauf','vertrieb','personal','buchhaltung','produktion'];
 export const ALL_MISSION_IDS=Object.values(ROOMS).flatMap(r=>r.missions.map(m=>m.id));
 export const ALL_PEOPLE=Object.values(ROOMS).flatMap(r=>r.people);

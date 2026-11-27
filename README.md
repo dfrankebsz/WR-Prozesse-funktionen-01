@@ -1,4 +1,4 @@
-# CampusPrint – Unternehmensabteilungen-Adventure (V8 – aktuelle Raumbilder)
+# CampusPrint – Unternehmensabteilungen-Adventure (V9 – aktuelle Raumbilder)
 
 **GitHub-/Netlify-Projekt mit fünf deutlich unterschiedlich gestalteten Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
@@ -12,7 +12,7 @@
 | Buchhaltung | 9 | 4 Personen | Rechnungsmappe, Liquiditätsübersicht | 6 |
 | Produktion und Qualitätsmanagement | 10 | 4 Personen | Produktionsplan, Prüfprotokoll | 6 |
 
-**Ablauf:** Erst Gerätemodus (Handy / PC/Tablet) und zugewiesene Expertenabteilung auswählen. In dieser Abteilung mit Beschäftigten sprechen und die vier möglichen Fragen gezielt stellen: Hauptaufgabe, Kernaufgaben, Beruf, Ziele. Die Antworten sind auf unterschiedliche Personen verteilt. Bereits gestellte Fragen werden **violett mit Häkchen** markiert. Daneben können **genau zwei Dokumente pro Raum** für vertiefende Informationen untersucht werden. Die **sechs eigenständigen Mini-Missionen pro Raum** prüfen das Wissen unabhängig von den Interviews. Die freiwillige Skripthilfe blendet auf Knopfdruck die exakten Fachformulierungen ein.
+**Ablauf:** Erst Gerätemodus (Handy / PC/Tablet) und zugewiesene Expertenabteilung auswählen. In dieser Abteilung mit Beschäftigten sprechen und die fünf möglichen Fragen gezielt stellen: Hauptaufgabe, Kernaufgaben, Beruf, Ziele und aktuelle Schwierigkeiten im Arbeitsalltag. Die Antworten sind auf unterschiedliche Personen verteilt. Bereits gestellte Fragen werden **violett mit Häkchen** markiert. Daneben können **genau zwei Dokumente pro Raum** für vertiefende Informationen untersucht werden. Die **sechs eigenständigen Mini-Missionen pro Raum** prüfen das Wissen unabhängig von den Interviews. Die freiwillige Skripthilfe blendet auf Knopfdruck die exakten Fachformulierungen ein.
 
 Vorzeitiger Raumwechsel ist trotz noch unvollständiger Expertenarbeit möglich (nur eine Warnung). Der Fortschritt wird pro Abteilung geführt und im Lehrerbereich pro Raum angezeigt. XP, Coins, Level und Outfit-Auswahl gelten übergreifend für alle fünf Räume.
 
@@ -21,7 +21,7 @@ Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **C
 **Fachliche Prüfung:** In der bereitgestellten Lösungs-PowerPoint sind auf den Folien 6 und 7 die Texte zu den **Hauptaufgaben von Einkauf und Vertrieb vertauscht**. Im Lernspiel wurden diese fachlich korrekt zugeordnet. Die Klassenunterlagen sollten vor Unterrichtseinsatz entsprechend korrigiert werden. Produktion und Qualitätsmanagement sind hier aus didaktischen Gründen zu einer Expertengruppe zusammengefasst; organisatorisch kann das Qualitätsmanagement abteilungsübergreifend sein.
 
 
-## Neu in Version 8 – fünf neue, unterschiedliche Raumbilder
+## Die fünf Raumwelten aus Version 8 – unverändert
 
 **Alle fünf Raumbilder sind die zuletzt erstellten neuen Fotoraum-Illustrationen.** Die ältere, weichgezeichnete Bildserie aus V5/V7 und die einander sehr ähnlichen Bürobilder aus V6 sind **nicht** mehr enthalten. Die Grafiken wurden in gleichwertiger Qualität als WebP eingebettet und werden ohne Verzerrung im natürlichen Seitenverhältnis (1672 × 941) angezeigt.
 
@@ -35,15 +35,26 @@ Die Gesprächsbeispiele beziehen sich auf das fiktive Textildruckunternehmen **C
 
 Die **20 Personen-Klickpunkte und zehn Dokument-Klickpunkte** sind an den jeweiligen neuen Bildern ausgerichtet. In der neuen Darstellung werden keine fremden Ganzkörperfiguren oder nicht zum Raum passenden Porträtköpfe über die Mitarbeiter gemalt. Personen und Dokumente sind weiterhin als kleine, gut erkennbare Symbole markiert. Bild-Hotspots öffnen das zugehörige Interview oder Dokument **direkt**; das verhindert, dass die Steuerung in den perspektivischen Bildern an Möbeln hängen bleibt. Die Figur kann sich weiterhin über WASD, Pfeiltasten bzw. Touch-Steuerkreuz bewegen.
 
-**Unverändert:** fünf auswählbare Expertenabteilungen, vier Interviews und sechs Mini-Missionen je Raum, optional zwei Dokumente, die violette Markierung schon gestellter Fragen, Skripthilfen, Gastmodus, Schülerkonten, Netlify Functions/Blobs und Lehrerbereich.
+**Unverändert:** fünf auswählbare Expertenabteilungen, vier Interviewpartner mit je fünf auswählbaren Fragen und sechs Mini-Missionen je Raum, optional zwei Dokumente, die violette Markierung schon gestellter Fragen, Skripthilfen, Gastmodus, Schülerkonten, Netlify Functions/Blobs und Lehrerbereich.
 
 ### Prüfung und Einschränkungen
 
 - `npm run build` und `node --check` der relevanten JavaScript-Dateien wurden erfolgreich ausgeführt.
 - Statische Prüfungen für fünf Räume, 20 Gesprächspartner, zehn Objekte, 30 Mini-Missionen, neue Grafikdateien und deren Koordinaten bestanden.
-- Die neuen Bilder und positionierten Klickpunkte wurden als Kontaktübersicht visuell kontrolliert.
-- **Nicht produktiv getestet:** Ein vollständiger Browsertest war durch die Browser-Sicherheitsregeln der Ausführungsumgebung blockiert, ebenso fehlt weiterhin ein Deploymenttest auf Netlify sowie ein Test auf realen Apple-/Android-Geräten.
+- Die Raumgrafiken und die positionierten Klickpunkte stammen aus Version 8 und wurden unverändert übernommen.
+- **Browserprüfung:** Die Interviewdialoge und die Markierung der fünften Frage wurden mit der echten Client-Logik in Chromium für Desktop- und Handy-Bildschirmgrößen erfolgreich geprüft (ohne Servernavigation; diese ist in der Testumgebung blockiert). Ein produktiver Netlify-Test sowie Tests auf realen Apple-/Android-Geräten stehen weiterhin aus.
 - Die Raumgrafiken sind KI-generiert und können kleinere Ungenauigkeiten in aufgedrucktem Text enthalten. Lehrkräfte sollten die abgebildeten Dokumente sowie die Fachinhalte vor Einsatz prüfen.
+
+
+## Neu in Version 9 – Konflikte in Gesprächen vorbereiten
+
+- In **jeder Abteilung** können alle vier Interviewpartner zusätzlich gefragt werden: **„Was bereitet Ihnen bei Ihrer Arbeit zurzeit die größten Schwierigkeiten?“**
+- Einige Personen berichten dabei von einem **konkreten Zielkonflikt mit einer anderen Abteilung**; andere erzählen von alltäglichen organisatorischen Problemen. Die Aussagen sind bewusst **keine fertigen Tabellenlösungen**.
+- Berücksichtigt werden exakt die **fünf Konfliktpaare aus der Aufgaben-Tabelle des WR-Skripts, Folien 11–12**: Einkauf–Produktion/Qualität, Vertrieb–Produktion/Qualität, Personal–Produktion, Einkauf–Buchhaltung sowie Vertrieb–Buchhaltung.
+- Bereits gestellte Fragen werden auch bei der fünften Frage **violett hervorgehoben**. Ihr Status wird lokal und bei Anmeldung zusätzlich in Netlify Blobs gespeichert.
+- Bestehende Mini-Missionen, Skripthilfen, zwei untersuchbare Dokumente pro Raum, Bilder und Lehrerbereich bleiben unverändert.
+
+Die Lehrkräfte können die Gesprächsaussagen mithilfe von `docs/Zielkonflikte_Interviewhinweise.md` gezielt prüfen.
 
 ## In GitHub hochladen und mit Netlify bereitstellen
 
@@ -75,7 +86,7 @@ Die **20 Personen-Klickpunkte und zehn Dokument-Klickpunkte** sind an den jeweil
 
 - `npm run build` – kopiert `public/` in `dist/`.
 - `npm test` – prüft fünf Räume, 20 Personen, zehn Dokumente, 30 Missionen sowie die akzeptierten Spielstände und Netlify-Konfiguration.
-- Die V8-Raumdarstellung wurde anhand der neuen Bilddateien und Koordinaten visuell geprüft; ein vollständiger Chromium-Durchspieltest war wegen einer Browser-Sperre der aktuellen Umgebung nicht möglich.
+- Die neue Interviewfrage wurde in Chromium in allen fünf Räumen auf Desktop- und Handy-Bildschirmgröße getestet; Seiten-Navigation und Netlify-Funktionen konnten in dieser Browserprüfung nicht live getestet werden.
 - Registrierung, Anmeldung, Netlify-Blobs-Fortschritt und Lehreraktionen in simuliertem Backend geprüft. **Ein produktiver Netlify-Test sowie ein Test auf realen Apple-/Android-Geräten stehen noch aus.**
 
 ## Projektstruktur
@@ -85,6 +96,7 @@ public/
   index.html                Browseroberfläche
   app.js                    Spiellogik, Interviews, Navigation, Benutzerbereich
   rooms-data.js             Alle fünf Räume, Gespräche, Missionsaufgaben, Hinweise
+  workplace-problems.js     Neue fünfte Interviewfrage: Alltagsschwierigkeiten und Zielkonflikte
   adventure-data.js         Bestehende Einkauf-Missionen und Kleidung
   interviews.js             Bestehende Einkauf-Interviews
   mission-data.js           Einkaufsberufe für Zuordnungsaufgabe
@@ -95,6 +107,7 @@ netlify/lib/shared.mjs      Validierung, Netlify Blobs, Sicherheit
 scripts/build.mjs          Netlify-Build
 netlify.toml                Deploy-Konfiguration
 docs/Lehrkraft_Testpfad.md  Vorgehensweise für Inhaltsabnahme
+docs/Zielkonflikte_Interviewhinweise.md Lehrkraft-Übersicht der fünf Konflikte
 ```
 
-**Redaktion und fachliche Abnahme:** Die Inhalte wurden aus den bereitgestellten CampusPrint/WR-Skriptfolien und der zuvor abgestimmten Abteilungsauswahl übernommen bzw. für Spielhandlungen didaktisch erweitert. Vor dem Unterricht mit den Lernenden prüfen. Entwicklung mit Unterstützung durch GPT-6, 26.11.2026.
+**Redaktion und fachliche Abnahme:** Die Inhalte wurden aus den bereitgestellten CampusPrint/WR-Skriptfolien und der zuvor abgestimmten Abteilungsauswahl übernommen bzw. für Spielhandlungen didaktisch erweitert. Vor dem Unterricht mit den Lernenden prüfen. Entwicklung mit Unterstützung durch GPT-6, 27.11.2026.

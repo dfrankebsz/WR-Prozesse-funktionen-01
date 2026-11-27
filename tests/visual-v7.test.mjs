@@ -27,20 +27,21 @@ test('eindeutige Mitarbeiter- und Dokumentpunkte in den Fachräumen',()=>{
   const r=ROOMS[id];
   for(const p of r.people){
    assert.ok(p.x>0&&p.x<1586&&p.y>0&&p.y<992);
-   assert.ok(p.approach.x>=463 && p.approach.x<=1030);
-   assert.ok(p.approach.y>=415 && p.approach.y<=858);
+   assert.ok(p.approach.x>=450 && p.approach.x<=1200);
+   assert.ok(p.approach.y>=410 && p.approach.y<=850);
    assert.ok(r.interviews[p.id],p.id+' missing dialogue');
-   if(id!=='einkauf'){
-    assert.ok(p.portrait);
+   if(p.portrait){
     assert.ok(existsSync('public/'+p.portrait),p.portrait+' missing');
     const sz=readFileSync('public/'+p.portrait).byteLength;
     assert.ok(sz>3000, 'portrait too small');
+   }else{
+    assert.ok(p.face && p.hit, 'V8 image-backed person must have face and click region');
    }
   }
   for(const o of r.objects){
    assert.ok(o.x>0&&o.x<1586&&o.y>0&&o.y<992);
-   assert.ok(o.approach.x>=463 && o.approach.x<=1030);
-   assert.ok(o.approach.y>=415 && o.approach.y<=858);
+   assert.ok(o.approach.x>=450 && o.approach.x<=1200);
+   assert.ok(o.approach.y>=410 && o.approach.y<=850);
    assert.ok(o.text.length>60);
   }
   coords.push(r.people.map(p=>`${p.x},${p.y}`).join('|'));

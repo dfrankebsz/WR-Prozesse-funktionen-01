@@ -17,7 +17,7 @@ test('five uniquely identified departments, 4 people, exactly 2 inspectable thin
  }
 });
 test('all rooms permit interviews plus individual supplemental documents',()=>{
- assert.equal(QUESTIONS.length,4);
+ assert.equal(QUESTIONS.length,5);
  assert.equal(CLUES.length,new Set(CLUES).size);
  assert.ok(ALL_OBJECTS.every(o=>o.text.length>50&&o.tip.length>30));
  assert.ok(ALL_PEOPLE.every(p=>p.face&&p.approach));
@@ -27,11 +27,27 @@ test('all rooms permit interviews plus individual supplemental documents',()=>{
 test('room specific progress survives cleaning and teacher storage accepts full cohort activity',()=>{
  let data={completed:ALL_MISSION_IDS,checked:ALL_CHECK_IDS,clues:Object.keys(ALL_CLUES),choices:{},room:'produktion',homeRoom:'personal'};
  for(const p of ALL_PEOPLE)for(const [q] of QUESTIONS)data.choices[`ask-${p.id}-${q}`]='done';
- const clean=cleanProgress(data);assert.equal(clean.completed.length,30);assert.equal(clean.checked.length,25);assert.equal(clean.clues.length,30);assert.equal(Object.keys(clean.choices).length,80);assert.equal(clean.room,'produktion');assert.equal(clean.homeRoom,'personal');
+ const clean=cleanProgress(data);assert.equal(clean.completed.length,30);assert.equal(clean.checked.length,25);assert.equal(clean.clues.length,30);assert.equal(Object.keys(clean.choices).length,100);assert.equal(clean.room,'produktion');assert.equal(clean.homeRoom,'personal');
 });
 test('Netlify deployment configuration and teacher code remain integrated',()=>{
  assert.ok(readFileSync('netlify.toml','utf8').includes('command = "npm run build"'));
  assert.ok(readFileSync('netlify/functions/admin.mjs','utf8').includes('TEACHER_ACCESS_CODE'));
  assert.ok(readFileSync('netlify/functions/progress.mjs','utf8').includes('cleanProgress'));
  assert.ok(html.includes('mobilePad'));
+});
+
+test('all 20 employees have the workplace question and five conflicts are covered',async()=>{
+ const {WORKPLACE_PROBLEMS,SCRIPT_CONFLICTS}=await import('../public/workplace-problems.js');
+ assert.equal(Object.keys(WORKPLACE_PROBLEMS).length,20);
+ assert.equal(Object.keys(SCRIPT_CONFLICTS).length,5);
+ assert.equal(QUESTIONS.at(-1)[0],'problems');
+ const found=new Set();let internal=0;
+ for(const id of ROOM_ORDER){for(const [person,dialogue] of Object.entries(ROOMS[id].interviews)){
+  const d=WORKPLACE_PROBLEMS[person];assert.ok(d?.text?.length>80,person);
+  assert.equal(dialogue.answers.problems.text,d.text);
+  if(d.conflict) {assert.ok(SCRIPT_CONFLICTS[d.conflict]);found.add(d.conflict)}else internal++;
+ }}
+ assert.deepEqual([...found].sort(),Object.keys(SCRIPT_CONFLICTS).sort());
+ assert.ok(internal>=4,'some interview partners should discuss everyday difficulties');
+ assert.ok(app.includes('QUESTIONS.length} Fragen'));
 });

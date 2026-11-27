@@ -25,4 +25,4 @@ export const INTERVIEWS={
    goals:{text:'„Zwischen Einkauf und Qualität gibt es manchmal einen Zielkonflikt: Sehr günstige Textilien können später mehr Ausschuss verursachen. Dann spart man zunächst Geld, verliert aber Zeit, Material und am Ende auch Kundenzufriedenheit.“',clues:['quality']}
   },missing:{main:'„Die Hauptaufgabe des Einkaufs können die Kolleginnen und Kollegen hier besser erklären als ich.“',tasks:'„Für die Kernaufgaben des Einkaufs sprechen Sie am besten mit Frau Kaya, Herrn Roth und Frau Neumann.“'}}
 };
-export const QUESTIONS=[['main','Was ist die Hauptaufgabe Ihrer Abteilung?'],['tasks','Was sind die Kernaufgaben?'],['job','Wie heißt Ihre Jobbezeichnung?'],['goals','Welche Ziele verfolgt Ihre Abteilung?']];
+export const QUESTIONS=[['main','Was ist die Hauptaufgabe Ihrer Abteilung?'],['tasks','Was sind die Kernaufgaben?'],['job','Wie heißt Ihre Jobbezeichnung?'],['goals','Welche Ziele verfolgt Ihre Abteilung?'],['problems','Was bereitet Ihnen bei Ihrer Arbeit zurzeit die größten Schwierigkeiten?']];
