@@ -12,9 +12,11 @@ test('all 5 questions remain present, last is workplace problem',()=>{
  for(const room of Object.values(ROOMS))for(const person of room.people)
   assert.ok(room.interviews[person.id]?.answers?.problems?.text?.length>20,person.id);
 });
-test('new question keeps high contrast before being asked and is scroll accessible',()=>{
- assert.match(css,/\.interview-questions \.workplace-question:not\(\.asked\)\s*\{[^}]*background:#fff0c8;[^}]*color:#182947;/s);
- assert.match(css,/\.interview-questions \.workplace-question\.asked\s*\{[^}]*color:#24173b;/s);
+test('all five questions share the same style, with asked-state violet and scroll support',()=>{
+ assert.doesNotMatch(css,/workplace-question/);
+ assert.doesNotMatch(app,/workplace-question/);
+ assert.match(css,/\.story-choice\.asked\{[^}]*background:#e8d9ff;[^}]*color:#24173b;/s);
+ assert.match(css,/\.story-choice\{[^}]*background:#303d68;[^}]*color:#f6f9ff;/s);
  assert.match(css,/\.dialog\s*\{[^}]*-webkit-overflow-scrolling:touch/s);
  assert.match(app,/scrollTop=0/);
  assert.ok(app.includes('im Gesprächsfenster nach unten scrollen'));
