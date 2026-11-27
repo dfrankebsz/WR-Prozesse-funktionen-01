@@ -78,3 +78,29 @@ body.mode-mobile .scene-intro:not(.dismissed){bottom:20px;max-width:calc(100% - 
 .interview-questions .workplace-question{margin-top:7px;border-width:2px;border-style:solid;border-color:#d6b17b;background:#fffbf2}
 .interview-questions .workplace-question.asked{background:#e8d9ff;border-color:#9a5ce8}
 .workplace-reflection{font-size:12px!important;color:#425178!important;background:#f2f5ff;border-left:3px solid #8277c9;padding:9px 11px;border-radius:8px;margin:12px 0!important}
+
+
+/* UE 1 V10: die fünfte Interviewfrage muss auch im ungefragten Zustand
+   hohen Farbkontrast besitzen und bei kleinen Viewports zugänglich bleiben. */
+.interview-questions .workplace-question:not(.asked){
+  background:#fff0c8;
+  color:#182947;
+  border-color:#af741a;
+  box-shadow:inset 0 0 0 1px #fff9e6,0 2px 6px #22325822;
+}
+.interview-questions .workplace-question:not(.asked) .choice-arrow{color:#7b4b12}
+.interview-questions .workplace-question:not(.asked) .asked-tag{background:#24446f;color:#fff}
+.interview-questions .workplace-question.asked{background:#e8d9ff;color:#24173b;border-color:#945de1}
+.interview-questions .workplace-question.asked .choice-arrow{color:#512393}
+.interview-questions .workplace-question span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere;white-space:normal}
+.dialog{scrollbar-gutter:stable;scrollbar-color:#8795b8 #eaf0fa;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+ .dialog{max-height:calc(100dvh - 24px);padding:17px 14px 20px;}
+ .dialog .interview-questions{gap:6px;margin:10px 0}
+ .dialog .interview-questions .story-choice{min-height:44px;padding:9px 10px;font-size:12px;line-height:1.35;gap:7px}
+ .dialog .interview-questions .workplace-question{margin-top:3px}
+ .dialog .interview-questions .asked-tag{font-size:10px;padding:3px 6px}
+ .dialog .dialogue-story{padding:12px 13px;margin:10px 0}
+ .dialog .dialogue-story p{font-size:13px;line-height:1.5}
+ .dialog .interview-scroll-note{font-size:11px!important;color:#40517c!important;margin:4px 0!important}
+}

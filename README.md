@@ -1,4 +1,4 @@
-# CampusPrint – Unternehmensabteilungen-Adventure (V9 – aktuelle Raumbilder)
+# CampusPrint – Unternehmensabteilungen-Adventure (V10 – aktuelle Raumbilder)
 
 **GitHub-/Netlify-Projekt mit fünf deutlich unterschiedlich gestalteten Abteilungen** für Wirtschaftslehre/Recht (Berufliches Gymnasium). Die Schülerinnen und Schüler erkunden ihre zugewiesene Abteilung zunächst allein und vervollständigen parallel das Arbeitsblatt `WR-Betriebliche Grundfunktionen_Ablatt.pptx`.
 
@@ -46,7 +46,7 @@ Die **20 Personen-Klickpunkte und zehn Dokument-Klickpunkte** sind an den jeweil
 - Die Raumgrafiken sind KI-generiert und können kleinere Ungenauigkeiten in aufgedrucktem Text enthalten. Lehrkräfte sollten die abgebildeten Dokumente sowie die Fachinhalte vor Einsatz prüfen.
 
 
-## Neu in Version 9 – Konflikte in Gesprächen vorbereiten
+## Neu in Version 10 – Konflikte in Gesprächen vorbereiten
 
 - In **jeder Abteilung** können alle vier Interviewpartner zusätzlich gefragt werden: **„Was bereitet Ihnen bei Ihrer Arbeit zurzeit die größten Schwierigkeiten?“**
 - Einige Personen berichten dabei von einem **konkreten Zielkonflikt mit einer anderen Abteilung**; andere erzählen von alltäglichen organisatorischen Problemen. Die Aussagen sind bewusst **keine fertigen Tabellenlösungen**.
@@ -111,3 +111,8 @@ docs/Zielkonflikte_Interviewhinweise.md Lehrkraft-Übersicht der fünf Konflikte
 ```
 
 **Redaktion und fachliche Abnahme:** Die Inhalte wurden aus den bereitgestellten CampusPrint/WR-Skriptfolien und der zuvor abgestimmten Abteilungsauswahl übernommen bzw. für Spielhandlungen didaktisch erweitert. Vor dem Unterricht mit den Lernenden prüfen. Entwicklung mit Unterstützung durch GPT-6, 27.11.2026.
+
+
+## Korrektur V10 – Lesbarkeit der fünften Interviewfrage
+
+Die neue Frage nach aktuellen Schwierigkeiten war in V9 vor dem ersten Anklicken wegen einer hellen Fläche mit weißer Schrift schwer lesbar. Die Frage besitzt jetzt einen hellgoldenen Hintergrund mit dunkelblauer Schrift; bereits gestellte Fragen bleiben violett mit Häkchen markiert. Auf kleinen Handys wurden Zeilenumbruch, Abstände und Scrollverhalten im Gesprächsfenster verbessert. Vorhandene Spielstände bleiben kompatibel.
